@@ -1,6 +1,4 @@
 {
  "topics": [],
- "feeds": [
-  {"name": "Inside Rust", "url": "https://blog.rust-lang.org/inside-rust/feed.xml", "topic": "Coding & Dev", "added": "2026-12-04T14:20:00Z", "max_age_hours": 168}
- ]
+ "feeds": []
 }
