@@ -21,6 +21,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Latest commit, not the one this run was queued at: runs are serialised (concurrency),
+          # so a queued run must start from the news.json the previous run just pushed.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -36,8 +40,10 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python fetcher/main.py
+        run: |
+          # github.event.repository isn't reliably set on scheduled runs; GITHUB_REPOSITORY always is
+          export SITE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          python fetcher/main.py
 
       - name: Commit if changed
         run: |
@@ -48,6 +54,13 @@ jobs:
             echo "No changes"
           else
             git commit -m "news update [skip ci]"
-            git pull --rebase
-            git push
+            # A feed added from the app mid-run is a different file, so this rebases cleanly.
+            # If news.json itself changed meanwhile, drop this update: its stories weren't
+            # saved, so the next run fetches and scores them again. Better than a red run.
+            if git pull --rebase; then
+              git push
+            else
+              git rebase --abort
+              echo "::warning::news.json changed during this run; skipped this update (next run redoes it)"
+            fi
           fi
