@@ -1,0 +1,732 @@
+{
+  "app": {
+    "name": "newsdex",
+    "owner": "kishr"
+  },
+  "region": {
+    "hl": "en-IN",
+    "gl": "IN",
+    "ceid": "IN:en"
+  },
+  "reader": "a first-year CSE student in Chennai (hometown: Tirunelveli) who runs Arch Linux + Hyprland and is building an AI/ML career and loves coding side projects. A BEGINNER learning hacking on TryHackMe/HackTheBox, new to CTFs and the stock market. Also into chess (Indian players) and geopolitics. Wants a few genuinely important stories explained simply, not a flood",
+  "topics": [
+    {
+      "name": "Cybersecurity",
+      "short": "sec",
+      "home": {
+        "min_score": 7,
+        "max": 5,
+        "must_know": true
+      },
+      "describe": "Actively exploited CVEs, zero-days, major breaches, ransomware campaigns, new attack techniques and security research, Linux/open-source supply-chain attacks. Especially anything affecting India or Linux users.",
+      "feeds": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/feed/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://feeds.feedburner.com/TheHackersNews"
+        },
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/feed"
+        },
+        {
+          "name": "Krebs on Security",
+          "url": "https://krebsonsecurity.com/feed/",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Schneier on Security",
+          "url": "https://www.schneier.com/feed/atom/",
+          "max_age_hours": 96
+        },
+        {
+          "name": "Google Project Zero",
+          "url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+          "max_age_hours": 336
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/feed/"
+        },
+        {
+          "name": "CISA Advisories",
+          "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+          "max_age_hours": 72
+        },
+        {
+          "name": "Troy Hunt",
+          "url": "https://www.troyhunt.com/rss/",
+          "max_age_hours": 168
+        }
+      ],
+      "keywords": [
+        "cve-",
+        "zero-day",
+        "0day",
+        "exploit",
+        "ransomware",
+        "breach",
+        "rce",
+        "malware",
+        "vulnerability",
+        "backdoor",
+        "phishing",
+        "infostealer"
+      ]
+    },
+    {
+      "name": "Hacking Labs",
+      "short": "labs",
+      "home": {
+        "min_score": 7,
+        "max": 2
+      },
+      "describe": "Learning hacking hands-on as a BEGINNER: TryHackMe and HackTheBox news, new beginner rooms/machines, Advent of Cyber and similar events, walkthroughs and write-ups that teach a technique clearly, career/roadmap advice for students. Advanced exploit dev or corporate/enterprise marketing posts: 2-4. Clickbait tool hype videos: 2-3.",
+      "feeds": [
+        {
+          "name": "HackTheBox",
+          "url": "https://www.hackthebox.com/blog/rss.xml",
+          "max_age_hours": 168
+        },
+        {
+          "name": "HTB Security 101",
+          "url": "https://www.hackthebox.com/blog/tag/security-101/rss.xml",
+          "max_age_hours": 336
+        },
+        {
+          "name": "HTB write-ups",
+          "url": "https://www.hackthebox.com/blog/tag/write-ups/rss.xml",
+          "max_age_hours": 336
+        },
+        {
+          "name": "0xdf",
+          "url": "https://0xdf.gitlab.io/feed.xml",
+          "max_age_hours": 168
+        }
+      ],
+      "keywords": [
+        "tryhackme",
+        "hackthebox",
+        "hack the box",
+        "htb",
+        "walkthrough",
+        "writeup",
+        "write-up",
+        "room",
+        "machine",
+        "pentest",
+        "privilege escalation",
+        "beginner"
+      ]
+    },
+    {
+      "name": "CTF",
+      "short": "ctf",
+      "home": {
+        "min_score": 7,
+        "max": 1
+      },
+      "describe": "CTFs held in or run from Chennai (IIT Madras/Shaastra, Anna University, SSN, VIT Chennai, SRM, other Chennai colleges or companies). Beginner-friendly and student CTFs score 7-8. Anything not connected to Chennai is NOT this topic (topic Other, score 0-1).",
+      "feeds": [
+        {
+          "name": "CTFtime",
+          "url": "https://ctftime.org/event/list/upcoming/rss/",
+          "max_age_hours": 336,
+          "keyword_filter": true
+        }
+      ],
+      "keywords": [
+        "chennai",
+        "madras",
+        "iit madras",
+        "iitm",
+        "shaastra",
+        "anna university",
+        "ssn college",
+        "vit chennai",
+        "srm",
+        "tamil nadu"
+      ]
+    },
+    {
+      "name": "AI / LLM",
+      "short": "ai",
+      "home": {
+        "min_score": 7,
+        "max": 4
+      },
+      "describe": "New LLMs and open-weight model releases, AI research breakthroughs, AI coding tools and agents, practical LLM engineering, major AI lab news. NOT generic 'AI will change X' opinion pieces or AI marketing press releases.",
+      "feeds": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/atom/everything/"
+        },
+        {
+          "name": "Latent Space",
+          "url": "https://www.latent.space/feed",
+          "max_age_hours": 72
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/feed/"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/blog/feed.xml",
+          "max_age_hours": 96
+        },
+        {
+          "name": "Interconnects",
+          "url": "https://www.interconnects.ai/feed",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Import AI",
+          "url": "https://importai.substack.com/feed",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/rss.xml",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Sebastian Raschka",
+          "url": "https://magazine.sebastianraschka.com/feed",
+          "max_age_hours": 336
+        },
+        {
+          "name": "Andrej Karpathy",
+          "url": "https://karpathy.bearblog.dev/feed/",
+          "max_age_hours": 336
+        },
+        {
+          "name": "Lilian Weng",
+          "url": "https://lilianweng.github.io/index.xml",
+          "max_age_hours": 336
+        },
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/feed/"
+        },
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        },
+        {
+          "name": "Last Week in AI",
+          "url": "https://lastweekin.ai/feed",
+          "max_age_hours": 168
+        }
+      ],
+      "keywords": [
+        "llm",
+        "gpt",
+        "gemini",
+        "claude",
+        "llama",
+        "transformer",
+        "neural",
+        "machine learning",
+        "open-weight",
+        "hugging face",
+        "diffusion",
+        "agent",
+        "inference",
+        "fine-tun"
+      ]
+    },
+    {
+      "name": "Coding & Dev",
+      "short": "dev",
+      "home": {
+        "min_score": 7,
+        "max": 3
+      },
+      "describe": "Programming for a CS student who builds projects. Score by how WORTH READING it is, not by news value: a great technical deep-dive, a mind-bending insight, a clever 'build your own X' or 'X in N lines' project, a debugging war story, how a big system really works = 6-8. Major language/tool releases (Rust, Python, Go, Zig, C/C++, JS/TS, editors, terminals) = 5-7. Minor point releases, corporate marketing, 'top 10 tools' listicles, sponsorship posts: 0-2.",
+      "feeds": [
+        {
+          "name": "Lobsters",
+          "url": "https://lobste.rs/rss"
+        },
+        {
+          "name": "Rust Blog",
+          "url": "https://blog.rust-lang.org/feed.xml",
+          "max_age_hours": 168
+        },
+        {
+          "name": "This Week in Rust",
+          "url": "https://this-week-in-rust.org/rss.xml",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Go Blog",
+          "url": "https://go.dev/blog/feed.atom",
+          "max_age_hours": 336
+        },
+        {
+          "name": "Python Insider",
+          "url": "https://blog.python.org/feeds/posts/default",
+          "max_age_hours": 336
+        },
+        {
+          "name": "Julia Evans",
+          "url": "https://jvns.ca/atom.xml",
+          "max_age_hours": 336
+        },
+        {
+          "name": "The Pragmatic Engineer",
+          "url": "https://newsletter.pragmaticengineer.com/feed",
+          "max_age_hours": 168
+        },
+        {
+          "name": "GitHub Blog",
+          "url": "https://github.blog/feed/",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Stack Overflow Blog",
+          "url": "https://stackoverflow.blog/feed/",
+          "max_age_hours": 72
+        },
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com/blog/feed/"
+        }
+      ],
+      "keywords": [
+        "rust",
+        "python",
+        "golang",
+        "javascript",
+        "typescript",
+        "compiler",
+        "programming",
+        "developer",
+        "open source",
+        "github",
+        "refactor",
+        "performance",
+        "database"
+      ]
+    },
+    {
+      "name": "Linux",
+      "short": "linux",
+      "home": {
+        "min_score": 7,
+        "max": 4,
+        "must_know": true
+      },
+      "describe": "Arch Linux news and security advisories (an Arch news post that needs MANUAL INTERVENTION before `pacman -Syu` is ALWAYS 10), new Hyprland releases (the reader uses Hyprland: 7), mainline kernel releases (not -rc or stable point releases: those are 2-3), Wayland/Hyprland/GNOME/KDE, systemd, Mesa/GPU drivers, major FOSS releases.",
+      "feeds": [
+        {
+          "name": "Arch Linux News",
+          "url": "https://archlinux.org/feeds/news/",
+          "max_age_hours": 336
+        },
+        {
+          "name": "Arch Security",
+          "url": "https://security.archlinux.org/advisory/feed.atom",
+          "max_age_hours": 168
+        },
+        {
+          "name": "LWN.net",
+          "url": "https://lwn.net/headlines/rss"
+        },
+        {
+          "name": "Phoronix",
+          "url": "https://www.phoronix.com/rss.php"
+        },
+        {
+          "name": "9to5Linux",
+          "url": "https://9to5linux.com/feed"
+        },
+        {
+          "name": "Hyprland releases",
+          "url": "https://github.com/hyprwm/Hyprland/releases.atom",
+          "max_age_hours": 336
+        },
+        {
+          "name": "kernel.org",
+          "url": "https://www.kernel.org/feeds/kdist.xml",
+          "max_age_hours": 96
+        }
+      ],
+      "keywords": [
+        "linux",
+        "kernel",
+        "arch linux",
+        "pacman",
+        "hyprland",
+        "wayland",
+        "gnome",
+        "kde",
+        "systemd",
+        "mesa",
+        "foss",
+        "open source",
+        "open-source"
+      ]
+    },
+    {
+      "name": "Tech",
+      "short": "tech",
+      "home": {
+        "min_score": 8,
+        "max": 3
+      },
+      "describe": "Hacker News front page and serious tech journalism: developer tools, programming languages, hardware/chips, big outages, platform and privacy policy changes. NOT gadget deals, shopping or celebrity tech gossip.",
+      "feeds": [
+        {
+          "name": "Hacker News Best",
+          "url": "https://hnrss.org/best"
+        },
+        {
+          "name": "Ars Technica",
+          "url": "https://feeds.arstechnica.com/arstechnica/index"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/headlines.atom"
+        },
+        {
+          "name": "404 Media",
+          "url": "https://www.404media.co/rss/",
+          "max_age_hours": 72
+        },
+        {
+          "name": "Rest of World",
+          "url": "https://restofworld.org/feed/latest/",
+          "max_age_hours": 120
+        },
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/feed/"
+        }
+      ],
+      "keywords": [
+        "github",
+        "rust",
+        "python",
+        "cpu",
+        "gpu",
+        "chip",
+        "outage",
+        "developer",
+        "compiler",
+        "browser",
+        "database"
+      ]
+    },
+    {
+      "name": "Science & Space",
+      "short": "sci",
+      "home": {
+        "min_score": 7,
+        "max": 2
+      },
+      "describe": "Genuinely new discoveries and breakthroughs: physics, space missions and astronomy (ISRO missions score higher), biology/medicine breakthroughs, quantum computing, energy, materials. 7-8 for real firsts and big results. Routine studies, health tips, product reviews, deals: 0-3.",
+      "feeds": [
+        {
+          "name": "Quanta Magazine",
+          "url": "https://www.quantamagazine.org/feed/",
+          "max_age_hours": 168
+        },
+        {
+          "name": "New Scientist",
+          "url": "https://www.newscientist.com/feed/home/"
+        },
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/rss/top.xml"
+        },
+        {
+          "name": "NASA",
+          "url": "https://www.nasa.gov/news-release/feed/"
+        },
+        {
+          "name": "Space.com",
+          "url": "https://www.space.com/feeds/all"
+        },
+        {
+          "name": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/feeds/feed.rss",
+          "max_age_hours": 96
+        },
+        {
+          "name": "ScienceAlert",
+          "url": "https://www.sciencealert.com/feed"
+        },
+        {
+          "name": "Universe Today",
+          "url": "https://www.universetoday.com/feed"
+        },
+        {
+          "name": "New Atlas",
+          "url": "https://newatlas.com/index.rss"
+        }
+      ],
+      "keywords": [
+        "discovery",
+        "scientists",
+        "researchers",
+        "space",
+        "nasa",
+        "isro",
+        "quantum",
+        "telescope",
+        "physics",
+        "breakthrough",
+        "mars",
+        "moon"
+      ]
+    },
+    {
+      "name": "Geopolitics",
+      "short": "geo",
+      "home": {
+        "min_score": 7,
+        "max": 2
+      },
+      "describe": "Big shifts in world power that a curious student should understand: India's foreign policy (China, Pakistan, US, Russia), Indo-Pacific, wars and ceasefires analysed, sanctions, chips/tech rivalry, elections that change a country's direction. Explain WHY it matters in plain words. Routine diplomatic visits, opinion columns without news, niche regional politics: 0-3.",
+      "feeds": [
+        {
+          "name": "The Diplomat",
+          "url": "https://thediplomat.com/feed/"
+        },
+        {
+          "name": "Foreign Policy",
+          "url": "https://foreignpolicy.com/feed/"
+        },
+        {
+          "name": "War on the Rocks",
+          "url": "https://warontherocks.com/feed/",
+          "max_age_hours": 72
+        }
+      ],
+      "keywords": [
+        "india",
+        "china",
+        "pakistan",
+        "russia",
+        "ukraine",
+        "taiwan",
+        "sanctions",
+        "geopolit",
+        "ceasefire",
+        "indo-pacific"
+      ]
+    },
+    {
+      "name": "Chess",
+      "short": "chess",
+      "home": {
+        "min_score": 7,
+        "max": 3
+      },
+      "describe": "Top-level chess news, especially Indian players (Gukesh, Praggnanandhaa, Arjun Erigaisi, Divya Deshmukh, Vidit, Humpy) and chess in Chennai/Tamil Nadu. World Championship games and results: 9-10. Big tournament wins and upsets: 7-8. Routine round reports, puzzles, ads: 1-3. Engine/AI chess (Stockfish, Leela, TCEC) breakthroughs: 6-7. FIDE admin/agenda posts: 0-2.",
+      "feeds": [
+        {
+          "name": "Chess.com",
+          "url": "https://www.chess.com/rss/news"
+        },
+        {
+          "name": "ChessBase",
+          "url": "https://en.chessbase.com/feed"
+        },
+        {
+          "name": "Lichess",
+          "url": "https://lichess.org/@/Lichess/blog.atom",
+          "max_age_hours": 168
+        },
+        {
+          "name": "Chessdom",
+          "url": "https://www.chessdom.com/feed/",
+          "max_age_hours": 120
+        },
+        {
+          "name": "FIDE",
+          "url": "https://www.fide.com/feed"
+        }
+      ],
+      "keywords": [
+        "chess",
+        "gukesh",
+        "praggnanandhaa",
+        "pragg",
+        "erigaisi",
+        "carlsen",
+        "fide",
+        "grandmaster",
+        "world championship",
+        "candidates"
+      ],
+      "queries": [
+        "(Gukesh OR Praggnanandhaa OR Erigaisi OR \"Divya Deshmukh\" OR chess) site:chessbase.in"
+      ]
+    },
+    {
+      "name": "Stocks India",
+      "short": "stocks",
+      "home": {
+        "min_score": 8,
+        "max": 1
+      },
+      "describe": "For a BEGINNER investor. 7+ ONLY for market-wide events everyone should know: Sensex/Nifty move of 2%+ with the reason, RBI repo rate decisions, SEBI rule changes that affect small investors, very big IPOs (LIC/Reliance Jio size), tax changes on investing. Everything about individual stocks, targets, technicals, gold/commodity predictions, mutual fund ads: 0-3.",
+      "feeds": [
+        {
+          "name": "The Hindu BusinessLine",
+          "url": "https://www.thehindu.com/business/markets/feeder/default.rss"
+        }
+      ],
+      "keywords": [
+        "sensex",
+        "nifty",
+        "sebi",
+        "rbi",
+        "ipo",
+        "stock",
+        "shares",
+        "market",
+        "fii",
+        "repo rate"
+      ]
+    },
+    {
+      "name": "Chennai",
+      "short": "chennai",
+      "home": {
+        "min_score": 7,
+        "max": 2,
+        "must_know": true
+      },
+      "describe": "Chennai city news that affects daily life: rain/cyclone alerts, flooding, metro/train/bus changes, power cuts, civic works, safety. Anything in or right around TAMBARAM SANATORIUM (Sanatorium railway station, MEPZ, GST Road near Sanatorium) scores 9-10 if it affects people there. Plain Tambaram/other suburbs are normal Chennai news. NOT SRM, celebrity, restaurant openings or politics without local impact.",
+      "feeds": [
+        {
+          "name": "The Hindu Chennai",
+          "url": "https://www.thehindu.com/news/cities/chennai/feeder/default.rss"
+        }
+      ],
+      "queries": [
+        "\"Tambaram Sanatorium\" (site:thehindu.com OR site:dtnext.in OR site:newindianexpress.com OR site:timesofindia.indiatimes.com)"
+      ],
+      "keywords": [
+        "chennai",
+        "tambaram sanatorium",
+        "sanatorium",
+        "mepz",
+        "metrowater",
+        "chennai metro",
+        "gcc",
+        "imd",
+        "northeast monsoon",
+        "cyclone"
+      ]
+    },
+    {
+      "name": "Tirunelveli",
+      "short": "nellai",
+      "home": {
+        "min_score": 6,
+        "max": 2,
+        "must_know": true
+      },
+      "describe": "The reader's HOMETOWN. Only stories about Tirunelveli city/district itself (Palayamkottai, Tirunelveli Junction, Thamirabarani river in Tirunelveli, Ambasamudram, Nanguneri, Valliyur, Koodankulam): rain/flood alerts, local events, transport, schools/colleges, civic issues. Stories that are only about Thoothukudi, Tenkasi, Kanniyakumari or other districts are NOT this topic (topic Other, score 0-2).",
+      "feeds": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/cities/Madurai/feeder/default.rss",
+          "keyword_filter": true
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss",
+          "keyword_filter": true
+        }
+      ],
+      "keywords": [
+        "tirunelveli",
+        "nellai",
+        "palayamkottai",
+        "thamirabarani",
+        "tamirabarani",
+        "ambasamudram",
+        "nanguneri",
+        "valliyur",
+        "koodankulam",
+        "kudankulam",
+        "cheranmahadevi",
+        "kalakkad",
+        "radhapuram"
+      ]
+    },
+    {
+      "name": "World",
+      "short": "world",
+      "home": {
+        "min_score": 8,
+        "max": 4,
+        "section": true
+      },
+      "describe": "ONLY truly major, history-book news that everyone will be talking about: a war starting or ending, a huge natural disaster with mass casualties, a head of state of a major country changing, a pandemic, a global market crash, landmark events for India (national election results, a major terror attack, a big ISRO mission). 9-10 for those. Ordinary politics, diplomacy, crime, sports, culture and features: 0-3. Be extremely strict — most days nothing qualifies.",
+      "feeds": [
+        {
+          "name": "BBC World",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+        },
+        {
+          "name": "BBC India",
+          "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml"
+        },
+        {
+          "name": "NPR World",
+          "url": "https://feeds.npr.org/1004/rss.xml"
+        }
+      ],
+      "keywords": [
+        "war",
+        "earthquake",
+        "tsunami",
+        "cyclone",
+        "pandemic",
+        "election",
+        "president",
+        "prime minister",
+        "killed",
+        "attack"
+      ]
+    }
+  ],
+  "general_feeds": [],
+  "llm": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "fallback_models": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b"
+    ],
+    "batch_size": 20,
+    "pause_seconds": 2,
+    "min_tokens_left": 4000
+  },
+  "max_article_age_hours": 48,
+  "max_classify_per_run": 120,
+  "og_image_lookups_per_run": 40,
+  "deep_summaries_per_run": 25,
+  "keep_days": 7,
+  "notify_min_score": 8,
+  "max_notifications_per_run": 5,
+  "briefing_every_hours": 3,
+  "wow": {
+    "min_score": 5,
+    "hours": 120
+  }
+}
