@@ -1,6 +1,6 @@
 // Service worker: makes newsdex installable + work offline, and shows push notifications.
 // Bump VERSION whenever you change index.html / style.css / app.js so phones update.
-const VERSION = "newsdex-v20";
+const VERSION = "newsdex-v21";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/badge-96.png",

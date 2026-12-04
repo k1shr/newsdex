@@ -35,6 +35,7 @@
 </head>
 <body>
   <div id="detail-backdrop" class="detail-backdrop" hidden></div>
+  <section id="detail" class="detail" hidden aria-live="polite" aria-label="Story details"></section>
   <div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
 
   <!-- ========== MASTHEAD ========== -->
@@ -78,13 +79,10 @@
       </div>
     </nav>
 
-    <div class="layout wrap">
+    <div id="side" class="layout wrap">
+      <section id="brief" class="panel brief"></section>
       <main id="feed" class="feed"></main>
-      <aside id="side" class="side">
-        <section id="detail" class="detail" hidden aria-live="polite"></section>
-        <section id="brief" class="panel brief"></section>
-        <section id="radar" class="panel radar"></section>
-      </aside>
+      <section id="radar" class="panel radar"></section>
     </div>
   </section>
 

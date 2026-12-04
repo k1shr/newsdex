@@ -339,7 +339,10 @@ function renderTopics() {
     box.append(b);
   });
   const on = box.querySelector(".on");
-  if (on) box.scrollTo({ left: on.offsetLeft - box.clientWidth / 2 + on.clientWidth / 2, behavior: "smooth" });
+  if (on) { // only scroll when the active tab is (partly) hidden, measured relative to the tab strip
+    const b = box.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (r.left < b.left || r.right > b.right - 40) box.scrollTo({ left: box.scrollLeft + r.left - b.left - 16, behavior: "smooth" });
+  }
   renderHello();
 }
 
@@ -404,7 +407,7 @@ if (repoUrl()) $("howto").href = repoUrl(); else $("howto").hidden = true;
 
 // ---------- story inspector ----------
 // Desktop: lives in the right column (like a mail client); phones: slides up as a sheet.
-const wide = () => matchMedia("(min-width: 1040px)").matches;
+const wide = () => matchMedia("(min-width: 900px)").matches;
 
 function openDetail(a) {
   state.sel = a.id;
@@ -432,8 +435,8 @@ function openDetail(a) {
     img.alt = "";
     img.referrerPolicy = "no-referrer";
     img.src = a.image;
-    img.onerror = () => img.replaceWith(genThumb(a, true));
-    media.append(img);
+    img.onerror = () => img.remove();
+    media.append(genThumb(a), img);
   } else media.append(genThumb(a, true));
 
   const title = el("a", "d-title", a.title);
@@ -502,9 +505,9 @@ function openDetail(a) {
   box.append(head, body);
   box.hidden = false;
   $("side").classList.add("has-detail");
-  if (!wide()) { $("detail-backdrop").hidden = false; document.body.classList.add("sheet-open"); }
+  $("detail-backdrop").hidden = false; // sheet on phones, drawer on wide screens: both sit over the page
+  document.body.classList.add("sheet-open");
   box.scrollTop = 0;
-  if (wide()) $("side").scrollTop = 0;
 }
 
 function closeDetail() {
@@ -805,8 +808,8 @@ function makeCard(a, { hero = false } = {}) {
     img.decoding = "async";
     img.referrerPolicy = "no-referrer";
     img.src = a.image;
-    img.onerror = () => img.replaceWith(genThumb(a, hero));
-    thumb.append(img);
+    img.onerror = () => img.remove();
+    thumb.append(genThumb(a), img);
   } else thumb.append(genThumb(a, hero));
 
   const src = card.querySelector(".src");
@@ -956,6 +959,7 @@ function renderList(container, list, empty, { group = true, hero = null } = {}) 
 }
 
 function renderFeed() {
+  $("feed").classList.toggle("grid-list", !(curated() && state.data.articles.length));
   if (curated() && state.data.articles.length) { renderHome(); return; }
   const list = feedList();
   const hero = pickHero(list);
@@ -1038,8 +1042,8 @@ function wowCard(a, big = false) {
     img.decoding = "async";
     img.referrerPolicy = "no-referrer";
     img.src = a.image;
-    img.onerror = () => img.replaceWith(genThumb(a));
-    media.append(img);
+    img.onerror = () => img.remove();
+    media.append(genThumb(a), img);
   } else media.append(genThumb(a));
   const meta = el("div", "wow-meta");
   meta.append(el("span", "topic-k", a.topic), el("span", "wow-badge", `⚡ ${a.wow}`));
@@ -1049,7 +1053,7 @@ function wowCard(a, big = false) {
   if (safeUrl(a.link)) { title.href = a.link; title.target = "_blank"; title.rel = "noopener noreferrer"; }
   const markRead = () => { state.read[a.id] = Date.now(); store.set("read", state.read); c.classList.add("read"); };
   title.addEventListener("click", markRead);
-  c.append(media, meta, title);
+  if (big) c.append(media, el("p", "lead-k", "Lead story"), meta, title); else c.append(media, meta, title);
   const sum = usefulSummary(a);
   if (sum) c.append(el("p", "wow-sum", sum));
   c.append(el("p", "wow-src", a.source));
