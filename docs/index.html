@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="phosphor">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070a08">
-  <meta name="description" content="AI-filtered security, Linux and tech news in a terminal.">
+  <meta name="theme-color" content="#0c0b0e">
+  <meta name="description" content="newsdex: a personal night edition of AI-picked niche news (security, Linux, AI, science and more).">
   <title>newsdex</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    // One-time migration from the old "signal.*" keys, then apply theme + CRT before first paint.
+    // One-time migration from the old "signal.*" keys, then apply the theme before first paint.
     try {
       if (!localStorage.getItem("newsdex.migrated")) {
         for (const k of Object.keys(localStorage)) {
@@ -23,220 +24,201 @@
       }
     } catch {}
     try {
-      const t = JSON.parse(localStorage.getItem("newsdex.theme"));
-      if (["phosphor", "amber", "tokyo", "paper"].includes(t)) document.documentElement.dataset.theme = t;
-      if (JSON.parse(localStorage.getItem("newsdex.crt")) === false) document.documentElement.classList.add("no-crt");
+      let t = JSON.parse(localStorage.getItem("newsdex.theme"));
+      if (t === "paper") t = "day";                       // old terminal schemes → new editions
+      if (!["night", "day", "auto"].includes(t)) t = "night";
+      if (t === "auto") t = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+      document.documentElement.dataset.theme = t;
     } catch {}
   </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="crt" aria-hidden="true"></div>
   <div id="detail-backdrop" class="detail-backdrop" hidden></div>
-  <div id="ptr" class="ptr" aria-hidden="true">↻</div>
+  <div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
+
+  <!-- ========== MASTHEAD ========== -->
+  <header class="mast">
+    <div class="mast-in">
+      <a class="brand" href="./" aria-label="newsdex, home">news<em>dex</em></a>
+      <div class="mast-actions">
+        <button id="search-btn" class="icon-btn" aria-label="Search" title="Search (/)">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </button>
+        <button id="palette-btn" class="icon-btn kbd-btn" aria-label="Command menu" title="Command menu (Ctrl+K)"><span>⌘K</span></button>
+        <button id="refresh" class="icon-btn" aria-label="Refresh" title="Refresh (r)">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="searchbar" class="searchbar" hidden>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="search" type="search" placeholder="Search stories, sources, tags…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </label>
+      <button id="search-close" class="text-btn">Cancel</button>
+    </div>
+  </header>
 
   <!-- ========== FEED ========== -->
   <section id="view-feed" class="view active">
-    <header class="term">
-      <div class="titlebar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <span class="tt"><span class="who">kishr</span>@newsdex: ~/feed</span>
-        <span id="clock" class="clock"></span>
-      </div>
-      <div class="term-body">
-        <pre class="logo" aria-label="newsdex">███╗   ██╗███████╗██╗    ██╗███████╗██████╗ ███████╗██╗  ██╗
-████╗  ██║██╔════╝██║    ██║██╔════╝██╔══██╗██╔════╝╚██╗██╔╝
-██╔██╗ ██║█████╗  ██║ █╗ ██║███████╗██║  ██║█████╗   ╚███╔╝
-██║╚██╗██║██╔══╝  ██║███╗██║╚════██║██║  ██║██╔══╝   ██╔██╗
-██║ ╚████║███████╗╚███╔███╔╝███████║██████╔╝███████╗██╔╝ ██╗
-╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝ ╚══════╝╚═════╝ ╚══════╝╚═╝  ╚═╝</pre>
-        <div class="prompt-row">
-          <p class="prompt"><span class="ps1">❯</span> <span class="cmd">newsdex</span> <span id="cmd-args" class="args"></span><span class="cursor"></span></p>
-          <div class="term-actions">
-            <button id="palette-btn" class="key-btn wide" aria-label="Command palette" title="Command palette (Ctrl+K)">^K</button>
-            <button id="search-btn" class="key-btn" aria-label="Search" title="Search (/)">/</button>
-            <button id="refresh" class="key-btn" aria-label="Refresh" title="Refresh (r)">↻</button>
-          </div>
-        </div>
-        <p id="status" class="status">[ .. ] loading news.json</p>
-        <div id="searchbar" class="searchbar" hidden>
-          <label class="search">
-            <span class="ps1">grep -i</span>
-            <input id="search" type="search" placeholder="pattern…" autocomplete="off" spellcheck="false" enterkeyhint="search">
-          </label>
-          <button id="search-close" class="key-btn wide">esc</button>
-        </div>
-      </div>
-    </header>
+    <div class="hello wrap">
+      <p id="dateline" class="dateline"></p>
+      <h1 id="hello-title" class="hello-title">Good evening.</h1>
+      <p id="status" class="status">Loading the latest edition…</p>
+    </div>
 
-    <nav class="tmux" aria-label="Topics">
-      <span class="sess">[newsdex]</span>
-      <div id="topics" class="wins" role="tablist"></div>
-      <button id="filter-btn" class="filter-btn" aria-label="Filter and sort" title="Filter (f)">
-        <span id="filter-label">≥5</span> ▾
-      </button>
+    <nav class="tabs-bar" aria-label="Topics">
+      <div class="tabs-in wrap">
+        <div id="topics" class="tabs" role="tablist"></div>
+        <button id="filter-btn" class="filter-btn" aria-label="Filter and sort" title="Filter (f)">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span id="filter-label">5+</span>
+        </button>
+      </div>
     </nav>
 
-    <div class="layout">
-      <aside id="side" class="side">
-        <section id="detail" class="pane detail" hidden aria-live="polite"></section>
-        <section class="pane brief" id="brief"></section>
-        <section class="pane radar" id="radar"></section>
-      </aside>
+    <div class="layout wrap">
       <main id="feed" class="feed"></main>
+      <aside id="side" class="side">
+        <section id="detail" class="detail" hidden aria-live="polite"></section>
+        <section id="brief" class="panel brief"></section>
+        <section id="radar" class="panel radar"></section>
+      </aside>
     </div>
   </section>
 
   <!-- ========== SAVED ========== -->
   <section id="view-saved" class="view">
-    <header class="term small">
-      <div class="titlebar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <span class="tt"><span class="who">kishr</span>@newsdex: ~/saved</span>
-      </div>
-      <div class="term-body">
-        <p class="prompt"><span class="ps1">❯</span> <span class="cmd">ls</span> <span class="args">-lt ~/saved</span></p>
-        <p id="saved-count" class="status"></p>
-      </div>
-    </header>
-    <div class="layout single"><main id="saved" class="feed"></main></div>
+    <div class="hello wrap">
+      <p class="dateline">Your reading list</p>
+      <h1 class="hello-title">Saved</h1>
+      <p id="saved-count" class="status"></p>
+    </div>
+    <div class="layout single wrap"><main id="saved" class="feed list-feed"></main></div>
   </section>
 
   <!-- ========== SETTINGS ========== -->
   <section id="view-settings" class="view">
-    <header class="term small">
-      <div class="titlebar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <span class="tt"><span class="who">kishr</span>@newsdex: ~/.config/newsdex</span>
-      </div>
-      <div class="term-body">
-        <p class="prompt"><span class="ps1">❯</span> <span class="cmd">$EDITOR</span> <span class="args">newsdex.conf</span></p>
-      </div>
-    </header>
-    <div class="layout single">
-      <main class="feed settings">
-        <h2 class="sect"># appearance</h2>
-        <div class="pane">
+    <div class="hello wrap">
+      <p class="dateline">newsdex · <span class="who">you</span></p>
+      <h1 class="hello-title">Settings</h1>
+    </div>
+    <div class="layout single wrap">
+      <main class="settings">
+        <h2 class="sect">Appearance</h2>
+        <div class="group">
           <div class="item stack">
-            <div class="item-text"><b>colorscheme</b><span>Pick your terminal.</span></div>
+            <div class="item-text"><b>Edition</b><span>Night for dark rooms, Day for daylight, Auto follows your phone.</span></div>
             <div id="theme-list" class="themes">
-              <button data-theme="phosphor"><i style="--a:#39ff88;--b:#070a08"></i>phosphor</button>
-              <button data-theme="amber"><i style="--a:#ffb000;--b:#0a0703"></i>amber</button>
-              <button data-theme="tokyo"><i style="--a:#7aa2f7;--b:#16161e"></i>tokyo</button>
-              <button data-theme="paper"><i style="--a:#0f7b5f;--b:#f4f1e8"></i>paper</button>
+              <button data-theme="night"><i class="sw sw-night"><b>Aa</b></i>Night</button>
+              <button data-theme="day"><i class="sw sw-day"><b>Aa</b></i>Day</button>
+              <button data-theme="auto"><i class="sw sw-auto"><b>Aa</b></i>Auto</button>
             </div>
           </div>
           <label class="item">
-            <div class="item-text"><b>crt_effect</b><span>Scanlines + glow</span></div>
-            <span class="switch"><input type="checkbox" id="crt"><i></i></span>
-          </label>
-          <label class="item">
-            <div class="item-text"><b>compact</b><span>Headlines only</span></div>
+            <div class="item-text"><b>Compact</b><span>Headlines only, no pictures</span></div>
             <span class="switch"><input type="checkbox" id="compact"><i></i></span>
           </label>
         </div>
 
-        <h2 class="sect"># topics</h2>
-        <div class="pane">
+        <h2 class="sect">Topics</h2>
+        <div class="group">
           <div class="item stack">
             <p class="hint">Hide topics you don't care about. Saved on this device only.</p>
             <div id="topic-toggles" class="toggles"></div>
           </div>
         </div>
 
-        <h2 class="sect"># sources</h2>
-        <div class="pane">
+        <h2 class="sect">Sources</h2>
+        <div class="group">
           <div class="item stack">
-            <p class="hint">Add any RSS/Atom feed. The AI scores its stories against the topic you pick. Articles only: video feeds are skipped.</p>
+            <p class="hint">Add any RSS or Atom feed. The AI scores its stories against the topic you pick. Articles only: video feeds are skipped.</p>
             <form id="src-form" class="form" autocomplete="off" novalidate>
-              <label class="field"><span>feed_url</span>
+              <label class="field"><span>Feed URL</span>
                 <input id="src-url" type="url" inputmode="url" placeholder="https://example.com/feed.xml" required></label>
-              <label class="field"><span>name</span>
-                <input id="src-name" type="text" maxlength="60" placeholder="(optional) shown on cards"></label>
-              <label class="field"><span>topic</span>
+              <label class="field"><span>Name</span>
+                <input id="src-name" type="text" maxlength="60" placeholder="Optional, shown on cards"></label>
+              <label class="field"><span>Topic</span>
                 <select id="src-topic"></select></label>
               <div id="src-newtopic" hidden>
-                <label class="field"><span>topic_name</span>
+                <label class="field"><span>New topic</span>
                   <input id="src-tname" type="text" maxlength="40" placeholder="e.g. Formula 1"></label>
-                <label class="field"><span>wants</span>
-                  <input id="src-tdesc" type="text" maxlength="300" placeholder="what stories you want — the AI scores against this"></label>
+                <label class="field"><span>You want</span>
+                  <input id="src-tdesc" type="text" maxlength="300" placeholder="What stories you want; the AI scores against this"></label>
               </div>
-              <label class="field"><span>only_if</span>
-                <input id="src-only" type="text" maxlength="200" placeholder="(optional) words, comma-separated: keep stories that mention one"></label>
-              <label class="check"><input id="src-slow" type="checkbox"> slow blog: keep posts up to 7 days old (default 48h)</label>
+              <label class="field"><span>Only if</span>
+                <input id="src-only" type="text" maxlength="200" placeholder="Optional words, comma-separated"></label>
+              <label class="check"><input id="src-slow" type="checkbox"> Slow blog: keep posts up to 7 days old (default 48h)</label>
               <div class="row">
-                <button id="src-add" class="btn primary" type="submit">add feed</button>
+                <button id="src-add" class="btn primary" type="submit">Add feed</button>
               </div>
             </form>
           </div>
           <div class="item stack">
-            <div class="src-head"><b>your feeds</b><span id="src-count" class="pill">0</span></div>
+            <div class="src-head"><b>Your feeds</b><span id="src-count" class="pill">0</span></div>
             <ul id="src-list" class="src-list"></ul>
             <details class="src-builtin">
-              <summary>built-in feeds (<span id="src-builtin-n">0</span>)</summary>
+              <summary>Built-in feeds (<span id="src-builtin-n">0</span>)</summary>
               <div id="src-builtin"></div>
             </details>
           </div>
           <div class="item stack">
-            <div class="src-head"><b>save to github</b><span id="gh-status" class="pill">off</span></div>
-            <p class="hint" id="gh-help">The page is static, so new feeds are saved into your repo with a GitHub token that stays on this device. Each save starts a fetch run, and stories from a new feed show up in about 2 minutes.</p>
+            <div class="src-head"><b>Save to GitHub</b><span id="gh-status" class="pill">off</span></div>
+            <p class="hint" id="gh-help">The site is static, so new feeds are saved into your repo with a GitHub token that stays on this device. Each save starts a fetch run, and stories from a new feed show up in about 2 minutes.</p>
             <div id="gh-form">
-              <label class="field"><span>repo</span>
+              <label class="field"><span>Repo</span>
                 <input id="gh-repo" type="text" placeholder="owner/repo" spellcheck="false"></label>
-              <label class="field"><span>token</span>
+              <label class="field"><span>Token</span>
                 <input id="gh-token" type="password" placeholder="github_pat_…" spellcheck="false" autocomplete="off"></label>
               <p class="hint small">Make a <a id="gh-token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained token</a>: <i>Only select repositories</i> → this repo, permission <i>Contents: Read and write</i>. Nothing else.</p>
-              <div class="row"><button id="gh-connect" class="btn primary" type="button">connect</button></div>
+              <div class="row"><button id="gh-connect" class="btn primary" type="button">Connect</button></div>
             </div>
             <div class="row" id="gh-connected" hidden>
-              <button id="gh-disconnect" class="btn danger" type="button">forget token</button>
+              <button id="gh-disconnect" class="btn danger" type="button">Forget token</button>
             </div>
           </div>
         </div>
 
-        <h2 class="sect"># share</h2>
-        <div class="pane">
-          <div class="item stack">
-            <p class="hint">Friends can use this page and hide topics above — or make their own newsdex with their own topics in ~10 minutes (see README → “Make your own newsdex”).</p>
-            <div class="row">
-              <button id="share-app" class="btn primary">share link</button>
-              <a class="btn" id="howto" href="https://github.com/" target="_blank" rel="noopener noreferrer">how to fork</a>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="sect"># notifications</h2>
-        <div class="pane">
+        <h2 class="sect">Notifications</h2>
+        <div class="group">
           <div class="item">
-            <div class="item-text"><b>web_push</b><span id="push-help"></span></div>
+            <div class="item-text"><b>Push alerts</b><span id="push-help"></span></div>
             <span id="push-status" class="pill">…</span>
           </div>
           <div class="item stack">
             <div class="row">
-              <button id="push-enable" class="btn primary">enable notifications</button>
-              <button id="push-test" class="btn" hidden>send test</button>
+              <button id="push-enable" class="btn primary">Enable notifications</button>
+              <button id="push-test" class="btn" hidden>Send test</button>
             </div>
             <div id="push-sub" hidden>
               <p class="hint">Last step: save this as the <code>PUSH_SUBSCRIPTIONS</code> secret in your GitHub repo.</p>
               <textarea id="push-json" readonly rows="4"></textarea>
-              <button id="push-copy" class="btn">copy subscription</button>
+              <button id="push-copy" class="btn">Copy subscription</button>
             </div>
           </div>
         </div>
 
-        <h2 class="sect"># app</h2>
-        <div class="pane">
+        <h2 class="sect">App</h2>
+        <div class="group">
           <div class="item">
-            <div class="item-text"><b>install</b><span id="install-help"></span></div>
+            <div class="item-text"><b>Install</b><span id="install-help"></span></div>
             <span id="install-status" class="pill">…</span>
           </div>
           <div class="item stack" id="install-row" hidden>
-            <button id="install-btn" class="btn primary">install newsdex</button>
+            <button id="install-btn" class="btn primary">Install newsdex</button>
+          </div>
+          <div class="item stack">
+            <p class="hint">Friends can use this page and hide topics above, or make their own newsdex with their own topics in about 10 minutes.</p>
+            <div class="row">
+              <button id="share-app" class="btn primary">Share link</button>
+              <a class="btn" id="howto" href="https://github.com/" target="_blank" rel="noopener noreferrer">How to fork</a>
+            </div>
           </div>
         </div>
 
-        <h2 class="sect"># training data</h2>
-        <div class="pane">
+        <h2 class="sect">Training data</h2>
+        <div class="group">
           <div class="item stack">
             <p class="hint">Every vote stays on this device. Export it to train your own relevance model.</p>
             <div class="stats">
@@ -246,45 +228,49 @@
               <div><b id="fb-read">0</b><span>read</span></div>
             </div>
             <div class="row">
-              <button id="fb-export" class="btn">export --json</button>
-              <button id="fb-clear" class="btn danger">rm votes</button>
-              <button id="read-clear" class="btn">rm history</button>
+              <button id="fb-export" class="btn">Export JSON</button>
+              <button id="fb-clear" class="btn danger">Clear votes</button>
+              <button id="read-clear" class="btn">Clear history</button>
             </div>
           </div>
         </div>
 
-        <h2 class="sect"># about</h2>
-        <div class="pane"><div class="item stack"><p class="hint" id="about"></p></div></div>
-
-        <h2 class="sect"># keys</h2>
-        <div class="pane">
+        <h2 class="sect">Keyboard</h2>
+        <div class="group">
           <div class="item stack">
             <dl class="keys">
-              <dt>ctrl+k</dt><dd>command palette (topics, themes, toggles)</dd>
-              <dt>j / k</dt><dd>next / previous story</dd>
+              <dt>⌘K</dt><dd>command menu: topics, editions, toggles</dd>
+              <dt>j k</dt><dd>next / previous story</dd>
               <dt>o ⏎</dt><dd>open article</dd>
-              <dt>i / space</dt><dd>inspect story (details, other coverage)</dd>
-              <dt>esc</dt><dd>close inspector</dd>
+              <dt>i space</dt><dd>story details and other coverage</dd>
               <dt>s</dt><dd>save</dd>
-              <dt>+ / -</dt><dd>useful / noise</dd>
+              <dt>+ −</dt><dd>useful / noise</dd>
               <dt>/</dt><dd>search</dd>
               <dt>f</dt><dd>filters</dd>
               <dt>r</dt><dd>refresh</dd>
-              <dt>0-9</dt><dd>switch topic</dd>
+              <dt>0–9</dt><dd>switch topic</dd>
               <dt>swipe →</dt><dd>save (phone)</dd>
-              <dt>swipe ←</dt><dd>mark noise (phone)</dd>
+              <dt>swipe ←</dt><dd>mark as noise (phone)</dd>
             </dl>
           </div>
         </div>
+
+        <p class="colophon" id="about"></p>
       </main>
     </div>
   </section>
 
   <!-- ========== DOCK ========== -->
   <nav class="dock" aria-label="Sections">
-    <button data-view="feed" class="on"><kbd>F</kbd><span>feed</span></button>
-    <button data-view="saved"><kbd>S</kbd><span>saved</span><em id="saved-badge" hidden></em></button>
-    <button data-view="settings"><kbd>:</kbd><span>config</span></button>
+    <button data-view="feed" class="on">
+      <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span>Today</span>
+    </button>
+    <button data-view="saved">
+      <svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved</span><em id="saved-badge" hidden></em>
+    </button>
+    <button data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><span>Settings</span>
+    </button>
   </nav>
 
   <!-- ========== FILTER SHEET ========== -->
@@ -292,37 +278,40 @@
     <div class="sheet-backdrop" data-close></div>
     <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <div class="grabber"></div>
-      <h2 id="sheet-title"><span class="ps1">❯</span> newsdex --filter</h2>
-      <p class="sheet-label">--min-score</p>
+      <h2 id="sheet-title">Filter</h2>
+      <p class="sheet-label">Minimum importance</p>
       <div id="scores" class="levels">
-        <button data-min="0"><span class="lv"></span><b>all</b><span>0+</span></button>
-        <button data-min="5"><span class="lv"></span><b>notable</b><span>5+</span></button>
-        <button data-min="7"><span class="lv"></span><b>important</b><span>7+</span></button>
-        <button data-min="9"><span class="lv"></span><b>critical</b><span>9+</span></button>
+        <button data-min="0"><span class="lv"></span><b>All</b><span>0+</span></button>
+        <button data-min="5"><span class="lv"></span><b>Notable</b><span>5+</span></button>
+        <button data-min="7"><span class="lv"></span><b>Important</b><span>7+</span></button>
+        <button data-min="9"><span class="lv"></span><b>Critical</b><span>9+</span></button>
       </div>
-      <p class="sheet-label">--sort</p>
+      <p class="sheet-label">Sort by</p>
       <div id="sort-seg" class="seg">
-        <button data-sort="latest">latest</button>
-        <button data-sort="top">score</button>
-        <button data-sort="wow">wow</button>
+        <button data-sort="latest">Latest</button>
+        <button data-sort="top">Importance</button>
+        <button data-sort="wow">Wow</button>
       </div>
       <label class="item flat">
-        <div class="item-text"><b>--everything</b><span>home shows every story, not just the curated picks</span></div>
+        <div class="item-text"><b>Everything on Today</b><span>Show every story instead of the curated picks</span></div>
         <span class="switch"><input type="checkbox" id="home-all"><i></i></span>
       </label>
       <label class="item flat">
-        <div class="item-text"><b>--hide-read</b></div>
+        <div class="item-text"><b>Hide read stories</b></div>
         <span class="switch"><input type="checkbox" id="hide-read"><i></i></span>
       </label>
-      <button class="btn primary block" data-close>:wq</button>
+      <button class="btn primary block" data-close>Done</button>
     </div>
   </div>
 
-  <!-- ========== COMMAND PALETTE ========== -->
+  <!-- ========== COMMAND MENU ========== -->
   <div id="palette" class="palette" hidden>
     <div class="palette-backdrop" data-pclose></div>
-    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
-      <label class="palette-input"><span class="ps1">❯</span><input id="palette-q" placeholder="jump to a topic, theme or toggle…" autocomplete="off" spellcheck="false"></label>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command menu">
+      <label class="palette-input">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="palette-q" placeholder="Jump to a topic, edition or toggle…" autocomplete="off" spellcheck="false">
+      </label>
       <ul id="palette-list" role="listbox"></ul>
       <p class="palette-hint">↑↓ select · ⏎ run · esc close · start with / to search stories</p>
     </div>
@@ -335,29 +324,29 @@
       <div class="under under-save"><span></span></div>
       <div class="under under-down"><span></span></div>
       <article class="card">
-        <p class="eyebrow" hidden>▲ top pick</p>
-        <header class="c-head">
-          <span class="topic"></span>
-          <span class="bar"></span>
-          <span class="new" hidden>new</span>
-          <span class="age"></span>
-        </header>
+        <p class="eyebrow" hidden>Top story</p>
         <div class="c-body">
-          <div class="thumb"></div>
           <div class="txt">
+            <header class="c-head">
+              <span class="topic"></span>
+              <span class="new" hidden>New</span>
+              <span class="bar"></span>
+            </header>
             <a class="title" target="_blank" rel="noopener noreferrer"></a>
-            <p class="summary"><span class="pfx">ai›</span><span class="t"></span></p>
-            <p class="why"><span class="pfx">#</span><span class="t"></span></p>
+            <p class="summary"><span class="pfx"></span><span class="t"></span></p>
+            <p class="why"><span class="pfx"></span><span class="t"></span></p>
             <div class="tags"></div>
           </div>
+          <div class="thumb"></div>
         </div>
         <footer class="c-foot">
           <span class="src"></span>
+          <span class="age"></span>
           <div class="actions">
-            <button class="act up" aria-label="Useful" title="useful (+)">▲</button>
-            <button class="act down" aria-label="Noise" title="noise (-)">▼</button>
-            <button class="act save" aria-label="Save" title="save (s)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
-            <button class="act share" aria-label="Share" title="share"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg></button>
+            <button class="act up" aria-label="Useful" title="Useful (+)"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg></button>
+            <button class="act down" aria-label="Noise" title="Noise (−)"><svg viewBox="0 0 24 24"><path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-3-2l1-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7.2 4H17"/></svg></button>
+            <button class="act save" aria-label="Save" title="Save (s)"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button>
+            <button class="act share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button>
           </div>
         </footer>
       </article>

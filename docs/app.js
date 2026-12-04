@@ -9,9 +9,8 @@ const el = (tag, cls, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
-const THEMES = ["phosphor", "amber", "tokyo", "paper"];
-const THEME_BG = { phosphor: "#050806", amber: "#080502", tokyo: "#13131c", paper: "#f1ede2" };
-const GLYPH = { sec: "[!]", ctf: "flag{}", ai: "∇", linux: ">_", tech: "</>", stocks: "₹↗", chennai: "MAA", nellai: "TEN", world: "(@)", labs: "htb", geo: "GEO", chess: "♞", sci: "λ", dev: "{ }" };
+const THEMES = ["night", "day", "auto"];
+const THEME_BG = { night: "#0c0b0e", day: "#f5f1e8" };
 const THREATS = ["low", "guarded", "elevated", "high", "severe"];
 const THREAT_COL = ["var(--ok)", "var(--acc2)", "var(--warn)", "var(--crit)", "var(--crit)"];
 const SWIPE_AT = 90;
@@ -36,8 +35,7 @@ const state = {
   hideRead: store.get("hideRead", false),
   homeAll: store.get("homeAll", false), // false = curated front page, true = every story
   compact: store.get("compact", false),
-  crt: store.get("crt", true),
-  theme: THEMES.includes(store.get("theme")) ? store.get("theme") : "phosphor",
+  theme: THEMES.includes(store.get("theme")) ? store.get("theme") : store.get("theme") === "paper" ? "day" : "night",
   q: "",
   saved: store.get("saved", {}),   // id -> article
   votes: store.get("votes", {}),   // id -> {vote, title, summary, topic, score, source, tags, ts}
@@ -63,9 +61,9 @@ function ago(iso) {
 function dayLabel(iso) {
   const d = new Date(iso);
   const diff = Math.round((new Date(new Date().toDateString()) - new Date(d.toDateString())) / DAY);
-  if (diff <= 0) return "today";
-  if (diff === 1) return "yesterday";
-  return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }).toLowerCase();
+  if (diff <= 0) return "Today";
+  if (diff === 1) return "Yesterday";
+  return d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
 }
 
 function topicMeta() {
@@ -86,10 +84,11 @@ const isSec = (name) => shortName(name) === "sec" || /secur/i.test(name || "");
 
 const scoreClass = (s) => (s >= 9 ? "s-crit" : s >= 7 ? "s-imp" : s >= 5 ? "s-mid" : "s-low");
 function scoreBar(score, showNum = true) {
-  const b = el("span", "bar " + scoreClass(score));
-  b.title = `score ${score}/10`;
-  b.append(el("span", "on", "█".repeat(score)), el("span", "off", "░".repeat(10 - score)));
-  if (showNum) b.append(el("b", null, String(score)));
+  const v = Math.max(0, Math.min(10, Number(score) || 0));
+  const b = el("span", "score " + scoreClass(v) + (showNum ? "" : " nonum"));
+  b.style.setProperty("--v", v);
+  b.title = `importance ${v}/10`;
+  b.append(el("b", null, String(v)));
   return b;
 }
 
@@ -122,24 +121,19 @@ function toast(msg, action) {
   toastTimer = setTimeout(() => t.classList.remove("show"), action ? 4000 : 1800);
 }
 
-// ---------- theme / crt ----------
+// ---------- edition (theme) ----------
+const lightQuery = matchMedia("(prefers-color-scheme: light)");
+const resolvedTheme = () => (state.theme === "auto" ? (lightQuery.matches ? "day" : "night") : state.theme);
 function applyTheme() {
-  document.documentElement.dataset.theme = state.theme;
-  document.documentElement.classList.toggle("no-crt", !state.crt);
-  document.querySelector('meta[name="theme-color"]').content = THEME_BG[state.theme];
+  const t = resolvedTheme();
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = THEME_BG[t];
   document.querySelectorAll("#theme-list button").forEach((b) =>
     b.classList.toggle("on", b.dataset.theme === state.theme));
-  $("crt").checked = state.crt;
 }
-document.querySelectorAll("#theme-list button").forEach((b) => {
-  b.onclick = () => { state.theme = b.dataset.theme; store.set("theme", state.theme); applyTheme(); };
-});
-$("crt").onchange = (e) => { state.crt = e.target.checked; store.set("crt", state.crt); applyTheme(); };
-function tickClock() {
-  $("clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
-}
-tickClock();
-setInterval(tickClock, 15000);
+function setTheme(t) { state.theme = t; store.set("theme", t); applyTheme(); }
+lightQuery.addEventListener?.("change", () => state.theme === "auto" && applyTheme());
+document.querySelectorAll("#theme-list button").forEach((b) => { b.onclick = () => setTheme(b.dataset.theme); });
 
 // ---------- data ----------
 async function load() {
@@ -287,38 +281,43 @@ function renderAll() {
   renderSettings();
 }
 
-function renderCmd() {
-  const parts = [];
-  if (state.topic !== "All") parts.push(`--topic=${shortName(state.topic)}`);
-  parts.push(`--min=${state.min}`);
-  if (state.sort === "top") parts.push("--sort=score");
-  if (state.hideRead) parts.push("--unread");
-  if (state.topic === "All" && !state.homeAll && !state.q) parts.unshift("--wow");
-  if (state.q) parts.push(`| grep -i "${state.q}"`);
-  if (state.hidden.length) parts.push(`--hide=${state.hidden.map(shortName).join(",")}`);
-  $("cmd-args").textContent = parts.join(" ") + " ";
+
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 22 ? "Good evening" : "Late edition";
+}
+function edition() { return document.documentElement.dataset.theme === "day" ? "Day edition" : "Night edition"; }
+
+// The big title over the feed: a greeting on Today, the topic or search everywhere else.
+function renderHello() {
+  const t = $("hello-title");
+  t.textContent = "";
+  const owner = String(state.data.app?.owner || "").slice(0, 24);
+  if (state.q) t.append("Results for ", el("em", null, `“${state.q}”`));
+  else if (curated()) t.append(`${greeting()}${owner ? ", " : ""}`, owner ? el("em", null, owner) : "", ".");
+  else if (state.topic === "All") t.append("Everything");
+  else t.append(state.topic === "Other" ? "Everything else" : state.topic);
+  document.body.classList.toggle("on-home", curated());
 }
 
 function renderStatus() {
-  renderCmd();
+  const now = new Date();
+  $("dateline").textContent = `${now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · ${edition()}`;
+  renderHello();
   const { updated, articles } = state.data;
   const s = $("status");
   s.textContent = "";
-  if (!updated) {
-    s.append(el("span", "warn", "[WARN]"), " no data yet — run the GitHub Action once");
-    return;
-  }
+  const chip = (dot, ...parts) => { const c = el("span", "st"); if (dot != null) c.append(el("i", "dot " + dot)); c.append(...parts); s.append(c); };
+  if (!updated) { chip("warn", "No stories yet: run the GitHub Action once"); return; }
   const day = new Date(Date.now() - DAY).toISOString();
   const fresh = articles.filter(isNew).length;
   const crit = articles.filter((a) => a.score >= 9 && a.published >= day).length;
-  const ai = aiMode() === "llm";
-  s.append(el("span", ai ? "ok" : "warn", ai ? "[ OK ]" : "[WARN]"), ` ${articles.length} stories`);
-  if (fresh) s.append(" · ", el("span", "hi", `${fresh} new`));
-  if (crit) s.append(" · ", el("span", "warn", `${crit} critical`));
   const mode = aiMode();
-  s.append(" · ", el("span", ai ? null : "warn",
-    ai ? `ai: ${state.data.ai?.model || "llm"}` : mode === "error" ? "ai: error" : "ai: offline"));
-  s.append(el("span", "dim", ` · synced ${since(updated)}`));
+  chip(null, el("b", null, String(articles.length)), " stories");
+  if (fresh) chip(null, el("b", null, String(fresh)), " new since your last visit");
+  if (crit) chip("crit", `${crit} critical today`);
+  chip(mode === "llm" ? "" : "warn", mode === "llm" ? "AI-curated" : mode === "error" ? "AI error" : "AI offline", ` · updated ${since(updated)}`);
 }
 
 function renderTopics() {
@@ -326,7 +325,7 @@ function renderTopics() {
   box.textContent = "";
   const names = ["All", ...state.data.topics.filter(visibleTopic), "Other"];
   if (!names.includes(state.topic)) state.topic = "All";
-  names.forEach((name, i) => {
+  names.forEach((name) => {
     const n = name === "All" && !state.homeAll && !state.q ? wowFeed().length
       : state.data.articles.filter((a) => (name === "All" || a.topic === name) && matches(a)).length;
     if (name === "Other" && !n) return;
@@ -334,14 +333,14 @@ function renderTopics() {
     b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", name === state.topic);
     b.title = name;
-    if (name !== "All") b.style.setProperty("--tc", topicColor(name));
-    b.append(el("span", "n", `${i}:`), name === "All" ? (state.homeAll ? "all" : "home") : shortName(name), el("span", "c", n));
+    b.append(name === "All" ? (state.homeAll ? "Everything" : "Today") : name === "Other" ? "Other" : name, el("span", "c", n));
     b.classList.toggle("on", name === state.topic);
     b.onclick = () => setTopic(name);
     box.append(b);
   });
-  box.querySelector(".on")?.scrollIntoView({ inline: "center", block: "nearest" });
-  renderCmd();
+  const on = box.querySelector(".on");
+  if (on) box.scrollTo({ left: on.offsetLeft - box.clientWidth / 2 + on.clientWidth / 2, behavior: "smooth" });
+  renderHello();
 }
 
 function setTopic(name) {
@@ -349,19 +348,20 @@ function setTopic(name) {
   store.set("topic", name);
   const swap = () => { renderTopics(); renderFeed(); };
   if (document.startViewTransition && !reducedMotion) document.startViewTransition(swap); else swap();
-  const bar = document.querySelector(".tmux");
-  if (scrollY > bar.offsetTop) scrollTo({ top: bar.offsetTop, behavior: "smooth" });
+  const top = document.querySelector(".hello").offsetTop + document.querySelector(".hello").offsetHeight - 8;
+  if (scrollY > top) scrollTo({ top, behavior: "smooth" });
 }
 
 function renderFilterButton() {
   const custom = state.min !== 5 || state.sort !== "latest" || state.hideRead || state.homeAll;
   $("filter-btn").classList.toggle("active", custom);
-  $("filter-label").textContent = `≥${state.min}${state.sort === "top" ? " ↓score" : state.sort === "wow" ? " ↓wow" : ""}${state.hideRead ? " unread" : ""}${state.homeAll ? " all" : ""}`;
+  $("filter-label").textContent = `${state.min}+${state.sort === "top" ? " · top" : state.sort === "wow" ? " · wow" : ""}${state.hideRead ? " · unread" : ""}`;
 }
 
 function renderOwner() {
   const owner = String(state.data.app?.owner || "you").slice(0, 24);
   document.querySelectorAll(".who").forEach((w) => (w.textContent = owner));
+  document.title = owner && owner !== "you" ? `newsdex · ${owner}` : "newsdex";
 }
 
 function renderTopicToggles() {
@@ -379,10 +379,9 @@ function renderTopicToggles() {
       renderTopics();
       renderRadar();
       renderFeed();
-      renderCmd();
     };
     const n = state.data.articles.filter((a) => a.topic === t.name).length;
-    lab.append(cb, el("span", "nm", t.short), el("span", "ct", `${t.name} · ${n}`));
+    lab.append(cb, el("span", "nm", t.name), el("span", "ct", `${n} stories`));
     box.append(lab);
   });
 }
@@ -416,16 +415,16 @@ function openDetail(a) {
   box.style.setProperty("--tc", topicColor(a.topic));
 
   const head = el("div", "pane-h");
-  const left = el("span");
-  left.append(el("span", "ps1", "❯"), el("b", null, `inspect ${a.id.slice(0, 7)}`));
-  const close = el("button", "x-btn", "esc ✕");
+  const close = el("button", "x-btn");
+  close.setAttribute("aria-label", "Close (esc)");
+  close.append(svgIcon("M6 6l12 12M18 6 6 18"));
   close.onclick = closeDetail;
-  head.append(left, close);
+  head.append(el("span", null, "Story"), close);
 
   const body = el("div", "pane-b");
   const meta = el("div", "d-meta");
-  meta.append(el("span", "topic", shortName(a.topic)), scoreBar(a.score));
-  if ((a.wow || 0) >= 5) meta.append(el("span", "wow-badge", `⚡${a.wow}`));
+  meta.append(el("span", "topic-k", a.topic), scoreBar(a.score));
+  if ((a.wow || 0) >= 5) meta.append(el("span", "wow-badge", `⚡ ${a.wow}`));
   meta.append(el("span", "age", ago(a.published)));
   const media = el("div", "thumb d-thumb");
   if (safeUrl(a.image, true)) {
@@ -442,17 +441,17 @@ function openDetail(a) {
 
   body.append(meta, media, title);
   const sum = usefulSummary(a);
-  if (sum) { const p = el("p", "d-sum"); p.append(el("span", "pfx", a.by === "ai" ? "ai›" : "rss›"), sum); body.append(p); }
-  if (a.why) { const p = el("p", "d-why"); p.append(el("span", "pfx", "#"), a.why); body.append(p); }
+  if (sum) { const p = el("p", "d-sum"); p.append(el("span", "pfx", a.by === "ai" ? "AI summary" : "From the feed"), sum); body.append(p); }
+  if (a.why) { const p = el("p", "d-why"); p.append(el("span", "pfx", "Why it matters to you"), a.why); body.append(p); }
   if (a.tags?.length) { const t = el("div", "tags"); a.tags.forEach((x) => t.append(tagButton(x))); body.append(t); }
 
   const src = el("p", "d-src");
-  src.append("src: ", el("b", null, a.source), " · " + new Date(a.published).toLocaleString(undefined,
+  src.append(el("b", null, a.source), " · " + new Date(a.published).toLocaleString(undefined,
     { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
   body.append(src);
 
   const acts = el("div", "d-acts");
-  const openBtn = el("a", "btn primary", "open article ↗");
+  const openBtn = el("a", "btn primary", "Read the article ↗");
   if (safeUrl(a.link)) { openBtn.href = a.link; openBtn.target = "_blank"; openBtn.rel = "noopener noreferrer"; }
   const markRead = () => { state.read[a.id] = Date.now(); store.set("read", state.read);
     document.querySelectorAll(`[data-id="${a.id}"]`).forEach((c) => c.classList.add("read")); };
@@ -462,15 +461,15 @@ function openDetail(a) {
   const card = document.querySelector(`.card[data-id="${a.id}"], .wow-card[data-id="${a.id}"]`);
   const saved = !!state.saved[a.id], v = state.votes[a.id]?.vote;
   acts.append(openBtn,
-    act(saved ? "★ saved" : "☆ save", () => card ? card._actions.save() : null),
-    act(v === 1 ? "▲ useful" : "▲", () => card?._actions.up()),
-    act(v === -1 ? "▼ noise" : "▼", () => card?._actions.down()));
+    act(saved ? "Saved" : "Save", () => (card ? card._actions.save() : toggleSaveA(a))),
+    act(v === 1 ? "Useful ✓" : "Useful", () => (card ? card._actions.up() : voteA(a, 1))),
+    act(v === -1 ? "Noise ✓" : "Noise", () => (card ? card._actions.down() : voteA(a, -1))));
   body.append(acts);
 
   // Same event from other outlets
   const related = state.data.articles.filter((b) => b.id !== a.id && sameStory(a, b));
   if (related.length) {
-    body.append(el("h4", "d-h", `# also covered by (${related.length})`));
+    body.append(el("h4", "d-h", `Also covered by ${related.length} other${related.length > 1 ? "s" : ""}`));
     const ul = el("ul", "d-list");
     for (const r of related.slice(0, 6)) {
       const li = el("li");
@@ -487,7 +486,7 @@ function openDetail(a) {
     .filter((b) => b.topic === a.topic && b.id !== a.id && !related.includes(b) && b.score >= 5)
     .sort((x, y) => y.score - x.score || y.published.localeCompare(x.published)).slice(0, 4);
   if (more.length) {
-    body.append(el("h4", "d-h", `# more in ${shortName(a.topic)}`));
+    body.append(el("h4", "d-h", `More in ${a.topic}`));
     const ul = el("ul", "d-list");
     for (const m of more) {
       const li = el("li");
@@ -520,21 +519,20 @@ $("detail-backdrop").onclick = closeDetail;
 
 // ---------- command palette (Ctrl+K) ----------
 function paletteCommands() {
-  const cmds = [{ label: "home", hint: "curated front page", run: () => { show("feed"); setTopic("All"); } }];
-  for (const t of topicMeta()) cmds.push({ label: `go ${t.short}`, hint: t.name, run: () => { show("feed"); setTopic(t.name); } });
+  const cmds = [{ label: "Today", hint: "curated front page", run: () => { show("feed"); setTopic("All"); } }];
+  for (const t of topicMeta()) cmds.push({ label: t.name, hint: `topic · ${t.short}`, run: () => { show("feed"); setTopic(t.name); } });
   cmds.push(
-    { label: "saved", hint: "~/saved", run: () => show("saved") },
-    { label: "config", hint: "settings", run: () => show("settings") },
-    { label: "refresh", hint: "reload news.json", run: load },
-    ...THEMES.map((th) => ({ label: `theme ${th}`, hint: "colorscheme", run: () => { state.theme = th; store.set("theme", th); applyTheme(); } })),
-    { label: "toggle crt", hint: state.crt ? "on" : "off", run: () => { state.crt = !state.crt; store.set("crt", state.crt); applyTheme(); } },
-    { label: "toggle compact", hint: state.compact ? "on" : "off", run: () => { state.compact = !state.compact; store.set("compact", state.compact); applyCompact(); renderFeed(); } },
-    { label: "toggle everything", hint: state.homeAll ? "home shows all" : "home is curated", run: () => { state.homeAll = !state.homeAll; store.set("homeAll", state.homeAll); filtersChanged(); } },
-    { label: "toggle unread-only", hint: state.hideRead ? "on" : "off", run: () => { state.hideRead = !state.hideRead; store.set("hideRead", state.hideRead); filtersChanged(); } },
-    ...[0, 5, 7, 9].map((m) => ({ label: `min ${m}`, hint: "minimum score", run: () => setMin(m) })),
-    { label: "sort latest", hint: "", run: () => { state.sort = "latest"; store.set("sort", "latest"); filtersChanged(); } },
-    { label: "sort score", hint: "", run: () => { state.sort = "top"; store.set("sort", "top"); filtersChanged(); } },
-    { label: "sort wow", hint: "most surprising first", run: () => { state.sort = "wow"; store.set("sort", "wow"); filtersChanged(); } },
+    { label: "Saved", hint: "reading list", run: () => show("saved") },
+    { label: "Settings", hint: "sources, alerts, topics", run: () => show("settings") },
+    { label: "Refresh", hint: "fetch the latest edition", run: load },
+    ...THEMES.map((th) => ({ label: `${th[0].toUpperCase()}${th.slice(1)} edition`, hint: "appearance", run: () => setTheme(th) })),
+    { label: "Compact view", hint: state.compact ? "on" : "off", run: () => { state.compact = !state.compact; store.set("compact", state.compact); applyCompact(); renderFeed(); } },
+    { label: "Everything on Today", hint: state.homeAll ? "on" : "off", run: () => { state.homeAll = !state.homeAll; store.set("homeAll", state.homeAll); filtersChanged(); } },
+    { label: "Hide read stories", hint: state.hideRead ? "on" : "off", run: () => { state.hideRead = !state.hideRead; store.set("hideRead", state.hideRead); filtersChanged(); } },
+    ...[0, 5, 7, 9].map((m) => ({ label: `Importance ${m}+`, hint: "minimum score", run: () => setMin(m) })),
+    { label: "Sort by latest", hint: "", run: () => { state.sort = "latest"; store.set("sort", "latest"); filtersChanged(); } },
+    { label: "Sort by importance", hint: "", run: () => { state.sort = "top"; store.set("sort", "top"); filtersChanged(); } },
+    { label: "Sort by wow", hint: "most surprising first", run: () => { state.sort = "wow"; store.set("sort", "wow"); filtersChanged(); } },
   );
   return cmds;
 }
@@ -549,8 +547,11 @@ function renderPalette() {
   const list = $("palette-list");
   list.textContent = "";
   palItems = q.startsWith("/")
-    ? [{ label: `search "${q.slice(1)}"`, hint: "grep stories", run: () => setSearch(q.slice(1)) }]
-    : paletteCommands().filter((c) => !q || fuzzy(q, c.label + " " + c.hint));
+    ? [{ label: `Search “${q.slice(1)}”`, hint: "stories", run: () => setSearch(q.slice(1)) }]
+    : paletteCommands().filter((c) => !q || fuzzy(q, c.label + " " + c.hint))
+      // real substring matches in the label first, then prefix matches, then loose fuzzy ones
+      .map((c, i) => [c, i, !q ? 0 : c.label.toLowerCase().startsWith(q) ? 0 : c.label.toLowerCase().includes(q) ? 1 : 2])
+      .sort((x, y) => x[2] - y[2] || x[1] - y[1]).map(([c]) => c);
   palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
   palItems.forEach((c, i) => {
     const li = el("li", i === palSel ? "sel" : null);
@@ -569,7 +570,7 @@ function openPalette() {
   renderPalette();
   $("palette-q").focus();
 }
-function closePalette() { $("palette").hidden = true; }
+function closePalette() { $("palette").hidden = true; $("palette-q").blur(); } // hidden input kept focus and swallowed j/k and /
 function runPalette(i) { const c = palItems[i]; closePalette(); c?.run(); }
 $("palette-q").oninput = () => { palSel = 0; renderPalette(); };
 $("palette-q").onkeydown = (e) => {
@@ -585,7 +586,6 @@ addEventListener("keydown", (e) => {
 });
 
 // ---------- side panes: AI briefing + radar ----------
-let typeTimer = null;
 function renderSide() {
   renderBrief();
   renderRadar();
@@ -607,159 +607,127 @@ function threatBlock() {
   box.dataset.level = i;
   box.style.setProperty("--tcol", THREAT_COL[i]);
   const r1 = el("div", "row1");
-  r1.append(el("span", null, "threatcon"), el("span", "lvl", THREATS[i]));
+  r1.append(el("span", null, "Security threat"), el("span", "lvl", THREATS[i]));
   const g = el("div", "gauge");
   for (let k = 0; k < 5; k++) g.append(el("i", k <= i ? "on" : null));
   box.append(r1, g, el("p", null, reason));
   return box;
 }
 
-function paneHead(cmd, right) {
-  const h = el("div", "pane-h");
-  const l = el("span");
-  l.append(el("span", "ps1", "❯"), el("b", null, cmd));
-  h.append(l, el("span", null, right));
-  return h;
+function paneHead(label, right) {
+  const k = el("p", "kicker");
+  k.append(el("i"), label);
+  if (right) k.append(el("span", "sp", right));
+  return k;
+}
+function svgIcon(d) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", d);
+  svg.append(p);
+  return svg;
 }
 
 function renderBrief() {
   const pane = $("brief");
   pane.textContent = "";
-  clearTimeout(typeTimer);
   const b = state.data.briefing;
-  const body = el("div", "pane-b");
-
-  if (aiMode() === "error") {
-    pane.append(paneHead("newsdex brief --24h", "ai: error"));
-    const log = el("pre", "log");
-    log.append(el("span", "err", "[ERR!]"), ` llm calls failing (${state.data.ai?.model || "?"})\n`,
-      el("span", null, (state.data.ai?.error || "see the fetcher / Actions log") + "\n\n"),
-      el("span", "cmt", "# usually: the model was retired.\n# set llm.model in config.json to one\n# listed at console.groq.com/docs/models"));
-    body.append(log, threatBlock());
-  } else if (aiMode() !== "llm") {
-    pane.append(paneHead("newsdex brief --24h", "ai: offline"));
-    const log = el("pre", "log");
-    const line = (cls, text) => log.append(cls ? el("span", cls, text) : text);
-    line("warn", "[WARN]"); line(null, " ai engine offline\n");
-    line(null, "       LLM_API_KEY not set → keyword\n       fallback: no scores, summaries\n       or briefing\n\n");
-    line("cmt", "# fix (Groq free tier, no card):\n");
-    line("cmd", "$ echo LLM_API_KEY=gsk_... > .env\n$ python fetcher/main.py\n");
-    line("cmt", "# GitHub: add it as a repo secret");
-    body.append(log, threatBlock());
-  } else if (!b || !b.points?.length) {
-    pane.append(paneHead("newsdex brief --24h", "ai: online"));
-    const log = el("pre", "log");
-    log.append(el("span", "ok", "[ OK ]"), " ai online\n",
-      el("span", "cmt", "# briefing is written on the next run\n# that brings new AI-scored stories"));
-    body.append(log, threatBlock());
-  } else {
-    pane.append(paneHead("newsdex brief --24h", since(b.generated)));
-    const head = el("p", "headline");
-    const ol = el("ol");
-    const queue = [[head, b.headline || "today's briefing", null]];
-    const byId = Object.fromEntries(state.data.articles.map((a) => [a.id, a]));
-    b.points.forEach((p, i) => {
-      const li = el("li");
-      const txt = el("span");
-      li.append(el("span", "ix", String(i + 1).padStart(2, "0")), txt);
-      let link = null;
-      const art = p.id && byId[p.id];
-      if (art && safeUrl(art.link)) {
-        link = el("a", null, "↗");
-        link.href = art.link;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.title = art.title;
-      }
-      ol.append(li);
-      queue.push([txt, p.text, link]);
-    });
-    const meta = el("p", "brief-meta", `${b.model || "ai"} · from ${b.based_on || b.points.length} top stories`);
-    body.append(head, ol, meta, threatBlock());
-    typeOut(queue, b.generated);
+  const mode = aiMode();
+  if (mode === "error") {
+    pane.append(paneHead("Today in brief", "AI error"),
+      el("p", "headline", "The AI editor is having trouble."),
+      el("p", "note", `${state.data.ai?.error || "See the Actions log."} Usually the model was retired: set llm.model in config.json to one listed at console.groq.com/docs/models.`),
+      threatBlock());
+    return;
   }
-
-  // phones: headline + threatcon only, details on demand (desktop shows everything)
+  if (mode !== "llm") {
+    const note = el("p", "note");
+    note.append("Stories are sorted by keywords only. Add a free Groq key as ", el("code", null, "LLM_API_KEY"), " to get scores, summaries and this briefing.");
+    pane.append(paneHead("Today in brief", "AI offline"), el("p", "headline", "The AI editor is off."), note, threatBlock());
+    return;
+  }
+  if (!b || !b.points?.length) {
+    pane.append(paneHead("Today in brief"), el("p", "headline", "The briefing is written on the next run with new stories."), threatBlock());
+    return;
+  }
+  pane.append(paneHead("Today in brief", since(b.generated)), el("p", "headline", b.headline || "Today's briefing"));
+  const ol = el("ol");
+  const byId = Object.fromEntries(state.data.articles.map((a) => [a.id, a]));
+  b.points.forEach((p, i) => {
+    const li = el("li");
+    const txt = el("span", null, p.text);
+    const art = p.id && byId[p.id];
+    if (art && safeUrl(art.link)) {
+      const link = el("a", null, "↗");
+      link.href = art.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = art.title;
+      txt.append(link);
+    }
+    li.append(el("span", "ix", String(i + 1).padStart(2, "0")), txt);
+    ol.append(li);
+  });
+  pane.append(ol, el("p", "brief-meta", `Written by ${b.model || "AI"} from ${b.based_on || b.points.length} top stories`), threatBlock());
+  // phones: headline + threat level, the points and stats on demand
   const open = $("side").classList.contains("open");
-  const more = el("button", "btn more-btn", open ? "less ▴" : "details ▾");
+  pane.classList.toggle("open-pts", open);
+  const more = el("button", "more-btn", open ? "Show less" : `Read the ${b.points.length} points`);
   more.onclick = () => {
     const now = $("side").classList.toggle("open");
-    more.textContent = now ? "less ▴" : "details ▾";
+    pane.classList.toggle("open-pts", now);
+    more.textContent = now ? "Show less" : `Read the ${b.points.length} points`;
   };
-  body.append(more);
-  pane.append(body);
+  pane.append(more);
 }
 
 // Typewriter the briefing once per new briefing; instant afterwards.
-function typeOut(queue, generated) {
-  const finish = (node, text, link) => { node.textContent = text; if (link) node.append(link); };
-  if (reducedMotion || store.get("briefTyped") === generated) {
-    queue.forEach(([node, text, link]) => finish(node, text, link));
-    return;
-  }
-  let qi = 0, ci = 0;
-  const step = () => {
-    if (qi >= queue.length) { store.set("briefTyped", generated); return; }
-    const [node, text, link] = queue[qi];
-    node.classList.add("typing");
-    ci = Math.min(text.length, ci + 2);
-    node.textContent = text.slice(0, ci);
-    if (ci >= text.length) {
-      node.classList.remove("typing");
-      finish(node, text, link);
-      qi++; ci = 0;
-      typeTimer = setTimeout(step, 120);
-    } else {
-      typeTimer = setTimeout(step, 14);
-    }
-  };
-  step();
-}
+
 
 function renderRadar() {
   const pane = $("radar");
   pane.textContent = "";
   const day = new Date(Date.now() - DAY).toISOString();
   const recent = state.data.articles.filter((a) => a.published >= day);
-  pane.append(paneHead("newsdex stats --24h", `${recent.length} stories`));
-  const body = el("div", "pane-b");
-
-  body.append(el("h4", null, "# volume by topic (score ≥5)"));
+  pane.append(paneHead("Pulse · last 24h", `${recent.length} stories`));
+  pane.append(el("h4", null, "Notable stories by topic"));
   const hist = el("div", "hist");
   const counts = state.data.topics.filter(visibleTopic).map((t) => [t, recent.filter((a) => a.topic === t && a.score >= 5).length]);
   const max = Math.max(1, ...counts.map((c) => c[1]));
   for (const [t, n] of counts) {
     const row = el("button");
     row.style.setProperty("--tc", topicColor(t));
-    row.append(el("span", null, shortName(t)), el("span", "hb", "▇".repeat(Math.round((n / max) * 16)) || "·"),
-      el("span", "hn", n));
+    const bar = el("span", "hb");
+    const fill = el("i");
+    fill.style.setProperty("--w", `${Math.round((n / max) * 100)}%`);
+    bar.append(fill);
+    row.append(el("span", "tn", t), bar, el("span", "hn", n));
     row.onclick = () => setTopic(t);
     hist.append(row);
   }
-  body.append(hist);
-
+  pane.append(hist);
   const ai = recent.filter((a) => a.by === "ai");
   if (ai.length) {
     const avg = ai.reduce((s, a) => s + a.score, 0) / ai.length;
     const hi = ai.filter((a) => a.score >= 7).length;
-    body.append(el("h4", null, "# signal / noise"),
-      el("p", "hint", `avg score ${avg.toFixed(1)} · ${Math.round((hi / ai.length) * 100)}% rated ≥7 · ${ai.length} scored by ai`));
+    pane.append(el("h4", null, "Signal vs noise"),
+      el("p", "hint", `Average importance ${avg.toFixed(1)} · ${Math.round((hi / ai.length) * 100)}% rated 7+ · ${ai.length} read by the AI`));
   }
-
-  const since = new Date(Date.now() - 2 * DAY).toISOString();
+  const since2 = new Date(Date.now() - 2 * DAY).toISOString();
   const tagScore = {};
   for (const a of state.data.articles) {
-    if (a.published < since || !visibleTopic(a.topic)) continue;
+    if (a.published < since2 || !visibleTopic(a.topic)) continue;
     for (const t of a.tags || []) tagScore[t] = (tagScore[t] || 0) + a.score;
   }
   const trending = Object.entries(tagScore).sort((a, b) => b[1] - a[1]).slice(0, 10);
   if (trending.length) {
-    body.append(el("h4", null, "# trending tags (48h)"));
+    pane.append(el("h4", null, "Trending · 48h"));
     const wrap = el("div", "trend");
     for (const [t] of trending) wrap.append(tagButton(t));
-    body.append(wrap);
+    pane.append(wrap);
   }
-  pane.append(body);
 }
 
 function tagButton(t) {
@@ -776,32 +744,33 @@ function hash32(s) {
 }
 
 // Generated "hexdump" art for stories without an image (Google News never ships one).
-function genThumb(a, hero) {
+// Generated cover art for stories without a picture: soft light in the topic's colour,
+// engraving lines at a per-story angle, the topic set in italic serif. Same story, same art.
+function genThumb(a) {
   const g = el("div", "gen");
-  let x = hash32(a.id || a.title) || 1;
-  const rnd = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x >>> 0; };
-  const rows = [];
-  for (let r = 0; r < (hero ? 14 : 11); r++) {
-    const bytes = Array.from({ length: hero ? 32 : 6 }, () => (rnd() & 255).toString(16).padStart(2, "0"));
-    rows.push(`${(r * 16).toString(16).padStart(4, "0")} ${bytes.join(" ")}`);
-  }
-  g.append(el("pre", null, rows.join("\n")), el("b", null, GLYPH[shortName(a.topic)] || "#"));
+  const h = hash32(a.id || a.title) || 1;
+  g.style.setProperty("--gx", `${10 + (h % 70)}%`);
+  g.style.setProperty("--gy", `${(h >>> 8) % 60}%`);
+  g.style.setProperty("--ga", `${95 + ((h >>> 16) % 50)}deg`);
+  g.style.setProperty("--tc", topicColor(a.topic));
+  g.append(el("b", null, shortName(a.topic)));
   return g;
 }
 
 function makeCard(a, { hero = false } = {}) {
   const node = $("card").content.firstElementChild.cloneNode(true);
   const card = node.querySelector(".card");
-  if (hero) { node.classList.add("hero"); card.querySelector(".eyebrow").hidden = false; }
+  if (hero) { node.classList.add("hero"); card.classList.add("hero-card"); card.querySelector(".eyebrow").hidden = false; }
   card.style.setProperty("--tc", topicColor(a.topic));
 
-  card.querySelector(".topic").textContent = shortName(a.topic);
-  card.querySelector(".bar").replaceWith(scoreBar(a.score));
+  card.querySelector(".topic").textContent = a.topic;
+  const ring = scoreBar(a.score);
+  card.querySelector(".bar").replaceWith(ring);
   card.querySelector(".new").hidden = !isNew(a);
   if ((a.wow || 0) >= 7) {
-    const w = el("span", "wow-badge", `⚡${a.wow}`);
-    w.title = `wow ${a.wow}/10 — surprising / impressive`;
-    card.querySelector(".age").before(w);
+    const w = el("span", "wow-badge", `⚡ ${a.wow}`);
+    w.title = `wow ${a.wow}/10: surprising or impressive`;
+    ring.before(w);
   }
   card.querySelector(".age").textContent = ago(a.published);
 
@@ -819,8 +788,9 @@ function makeCard(a, { hero = false } = {}) {
 
   const summary = usefulSummary(a);
   card.querySelector(".summary .t").textContent = summary;
-  card.querySelector(".summary .pfx").textContent = a.by === "ai" ? "ai›" : "rss›";
+
   card.querySelector(".summary").hidden = !summary;
+  card.querySelector(".why .pfx").textContent = "Why it matters";
   card.querySelector(".why .t").textContent = a.why || "";
   card.querySelector(".why").hidden = !a.why;
   const tags = card.querySelector(".tags");
@@ -840,8 +810,8 @@ function makeCard(a, { hero = false } = {}) {
   } else thumb.append(genThumb(a, hero));
 
   const src = card.querySelector(".src");
-  src.append("src: ", el("b", null, a.source));
-  if (a.by === "keywords") src.append(el("span", "kw", " · kw"));
+  src.append(a.source);
+  if (a.by === "keywords") src.append(el("span", "kw", " · keyword match"));
 
   const up = card.querySelector(".up"), down = card.querySelector(".down");
   const save = card.querySelector(".save"), share = card.querySelector(".share");
@@ -865,8 +835,8 @@ function makeCard(a, { hero = false } = {}) {
     store.set("votes", state.votes);
     paint();
     if (state.votes[a.id]) {
-      toast(v === 1 ? "marked useful" : "marked noise", {
-        label: "undo",
+      toast(v === 1 ? "Marked useful" : "Marked as noise", {
+        label: "Undo",
         fn: () => {
           if (before) state.votes[a.id] = before; else delete state.votes[a.id];
           store.set("votes", state.votes);
@@ -876,8 +846,8 @@ function makeCard(a, { hero = false } = {}) {
     }
   };
   const toggleSave = () => {
-    if (state.saved[a.id]) { delete state.saved[a.id]; toast("removed from ~/saved"); }
-    else { state.saved[a.id] = a; toast("saved to ~/saved"); }
+    if (state.saved[a.id]) { delete state.saved[a.id]; toast("Removed from saved"); }
+    else { state.saved[a.id] = a; toast("Saved for later"); }
     store.set("saved", state.saved);
     paint();
     renderSavedBadge();
@@ -903,8 +873,8 @@ function makeCard(a, { hero = false } = {}) {
   });
 
   enableSwipe(node, card, {
-    right: { label: () => (state.saved[a.id] ? "unsave" : "save →"), fn: toggleSave },
-    left: { label: () => (state.votes[a.id]?.vote === -1 ? "undo" : "← noise"), fn: () => vote(-1) },
+    right: { label: () => (state.saved[a.id] ? "Unsave" : "Save"), fn: toggleSave },
+    left: { label: () => (state.votes[a.id]?.vote === -1 ? "Undo" : "Noise"), fn: () => vote(-1) },
   });
   return node;
 }
@@ -959,13 +929,13 @@ function enableSwipe(wrap, card, { right, left }) {
   card.addEventListener("click", (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 
-function emptyState(art, title, text, button) {
+function emptyState(glyph, title, text, button) {
   const box = el("div", "empty");
-  box.append(el("pre", null, art), el("b", null, title), text);
+  box.append(el("div", "glyph", glyph), el("b", null, title), el("p", null, text));
   if (button) {
     const btn = el("button", "btn", button.label);
     btn.onclick = button.fn;
-    box.append(el("br"), btn);
+    box.append(btn);
   }
   return box;
 }
@@ -992,13 +962,13 @@ function renderFeed() {
   const rest = hero ? list.filter((a) => a !== hero) : list;
   let empty;
   if (!state.data.articles.length) {
-    empty = emptyState("$ ls ~/feed\ntotal 0", "no stories yet",
-      state.data.updated ? "nothing matched your topics this week." : "run the GitHub Action once to fill the feed.");
+    empty = emptyState("n", "No stories yet",
+      state.data.updated ? "Nothing matched your topics this week." : "Run the GitHub Action once to fill the feed.");
   } else if (state.q) {
-    empty = emptyState(`$ grep -i "${state.q}"\n(exit 1)`, "no matches", "nothing for that pattern with the current filters.");
+    empty = emptyState("?", "No matches", "Nothing for that search with the current filters.");
   } else {
-    empty = emptyState(`$ newsdex --min=${state.min}\n(no output)`, "all quiet", "nothing at this score level.",
-      state.min > 0 ? { label: "--min=0", fn: () => setMin(0) } : null);
+    empty = emptyState("~", "All quiet", "Nothing at this importance level right now.",
+      state.min > 0 ? { label: "Show everything", fn: () => setMin(0) } : null);
   }
   renderList($("feed"), rest, empty, { group: state.sort === "latest", hero });
 }
@@ -1040,8 +1010,8 @@ function mustKnow(exclude) {
 }
 
 function toggleSaveA(a) {
-  if (state.saved[a.id]) { delete state.saved[a.id]; toast("removed from ~/saved"); }
-  else { state.saved[a.id] = a; toast("saved to ~/saved"); }
+  if (state.saved[a.id]) { delete state.saved[a.id]; toast("Removed from saved"); }
+  else { state.saved[a.id] = a; toast("Saved for later"); }
   store.set("saved", state.saved);
   renderSavedBadge();
 }
@@ -1050,7 +1020,7 @@ function voteA(a, v) {
   else state.votes[a.id] = { vote: v, title: a.title, summary: a.summary, topic: a.topic, score: a.score,
                              wow: a.wow, source: a.source, tags: a.tags || [], ts: new Date().toISOString() };
   store.set("votes", state.votes);
-  if (state.votes[a.id]) toast(v === 1 ? "marked useful" : "marked noise");
+  if (state.votes[a.id]) toast(v === 1 ? "Marked useful" : "Marked as noise");
 }
 
 function wowCard(a, big = false) {
@@ -1061,19 +1031,19 @@ function wowCard(a, big = false) {
   if (isRead(a)) c.classList.add("read");
   if (state.sel === a.id) c.classList.add("selected");
   const media = el("div", "thumb wow-img");
-  if (!state.compact && safeUrl(a.image, true)) {
+  if ((!state.compact || big) && safeUrl(a.image, true)) {
     const img = el("img");
     img.alt = "";
     img.loading = big ? "eager" : "lazy";
     img.decoding = "async";
     img.referrerPolicy = "no-referrer";
     img.src = a.image;
-    img.onerror = () => img.replaceWith(genThumb(a, big));
+    img.onerror = () => img.replaceWith(genThumb(a));
     media.append(img);
-  } else media.append(genThumb(a, big));
+  } else media.append(genThumb(a));
   const meta = el("div", "wow-meta");
-  meta.append(el("span", "wow-badge", `⚡${a.wow}`), el("span", "topic", shortName(a.topic)));
-  if (isNew(a)) meta.append(el("span", "new", "new"));
+  meta.append(el("span", "topic-k", a.topic), el("span", "wow-badge", `⚡ ${a.wow}`));
+  if (isNew(a)) meta.append(el("span", "new", "New"));
   meta.append(el("span", "age", ago(a.published)));
   const title = el("a", "wow-title", a.title);
   if (safeUrl(a.link)) { title.href = a.link; title.target = "_blank"; title.rel = "noopener noreferrer"; }
@@ -1101,47 +1071,41 @@ function renderHome() {
   const must = mustKnow(wows);
   if (must.length) {
     const box = el("section", "must");
-    const h = el("div", "must-h");
-    h.append(el("span", "ps1", "❯"), el("b", null, " must-know"), el("span", null, " critical for you, not wow"));
-    box.append(h);
+    box.append(paneHead("Must know", "act on these"));
     for (const a of must) {
       const row = el("button", "must-row");
       row.dataset.id = a.id;
       row.style.setProperty("--tc", topicColor(a.topic));
-      row.append(scoreBar(a.score), el("span", "topic", shortName(a.topic)), el("span", "must-t", a.title));
+      row.append(scoreBar(a.score), el("span", "topic-k", a.topic), el("span", "must-t", a.title));
       row.onclick = () => openDetail(a);
       box.append(row);
     }
     feed.append(box);
   }
-  const head = el("div", "wow-h");
-  const l = el("span");
-  l.append(el("span", "ps1", "❯"), el("b", null, " newsdex wow"), el("span", "dim", ` --${wowCfg().hours}h · ${wows.length} stories`));
-  head.append(l, el("span", null, "surprising · impressive · niche"));
+  const head = el("div", "section-h");
+  const h2 = el("h2");
+  h2.append("Worth your ", el("em", null, "time"));
+  head.append(h2, el("p", null, `${wows.length} surprising, niche stories · ${Math.round(wowCfg().hours / 24)} days`));
   feed.append(head);
   if (!wows.length) {
-    feed.append(emptyState("$ newsdex wow\n(no output)", "nothing jaw-dropping right now",
-      `no niche story scored ⚡${wowCfg().min}+ lately. check back later — the topic tabs still have everything.`));
+    feed.append(emptyState("⚡", "Nothing jaw-dropping right now",
+      "No niche story has impressed the AI lately. The topic tabs still have everything."));
     return;
   }
   const grid = el("div", "wow-grid");
   wows.forEach((a, i) => grid.append(wowCard(a, i === 0)));
   feed.append(grid);
   const total = state.data.articles.filter((a) => visibleTopic(a.topic)).length;
-  feed.append(el("p", "home-foot", `── ${wows.length} wow stories from ${total} · tabs have everything else ──`));
+  feed.append(el("p", "home-foot", `${wows.length} picks from ${total} stories this week · the tabs have everything else`));
 }
 
 // Separate block for big global events. Usually empty — that's the point.
 function worldBlock() {
   const items = worldList();
-  const box = el("section", "pane world");
+  const box = el("section", "panel world");
   const t = topicMeta().find((t) => t.home?.section);
-  box.style.setProperty("--tc", t ? topicColor(t.name) : "var(--acc2)");
-  box.append(paneHead("newsdex world --major --48h", items.length ? `${items.length} event${items.length > 1 ? "s" : ""}` : "quiet"));
-  const body = el("div", "pane-b");
-  if (!items.length) {
-    body.append(el("p", "hint", "no major global events. (only history-book news shows up here)"));
-  }
+  box.style.setProperty("--tc", t ? topicColor(t.name) : "var(--acc)");
+  box.append(paneHead("World · major events", `${items.length} in 48h`));
   for (const a of items) {
     const row = el("div", "w-row");
     const link = el("a", "w-title", a.title);
@@ -1151,17 +1115,16 @@ function worldBlock() {
     meta.append(scoreBar(a.score), el("span", null, `${a.source} · ${ago(a.published)}`));
     row.append(meta, link);
     if (a.summary) row.append(el("p", "w-sum", a.summary));
-    body.append(row);
+    box.append(row);
   }
-  box.append(body);
   return box;
 }
 
 function renderSaved() {
   const list = Object.values(state.saved).sort((a, b) => b.published.localeCompare(a.published));
-  $("saved-count").textContent = `total ${list.length}`;
+  $("saved-count").textContent = list.length ? `${list.length} stor${list.length === 1 ? "y" : "ies"}, newest first` : "";
   renderList($("saved"), list,
-    emptyState("$ ls ~/saved\ntotal 0", "nothing saved yet", "press s, tap the bookmark, or swipe a story right."));
+    emptyState("☆", "Nothing saved yet", "Tap the bookmark on a story, press s, or swipe a story to the right."));
 }
 
 function renderSavedBadge() {
@@ -1173,12 +1136,8 @@ function renderSavedBadge() {
 function boot() {
   const f = $("feed");
   f.textContent = "";
-  const log = el("pre", "boot");
-  const lines = [["ok", "[  OK  ]", " reached target network.target"],
-                 ["ok", "[  OK  ]", " started newsdex-fetcher.service"],
-                 ["wait", "[ WAIT ]", " loading news.json …"]];
-  for (const [c, tag, text] of lines) log.append(el("span", c, tag), text + "\n");
-  f.append(log);
+  const sk = (big) => { const d = el("div", "skel" + (big ? " big" : "")); if (!big) d.append(el("i"), el("i"), el("i")); return d; };
+  f.append(sk(true), sk(), sk());
 }
 
 // ---------- navigation ----------
@@ -1190,6 +1149,7 @@ function show(view) {
   if (view === "saved") renderSaved();
   if (view === "settings") renderSettings();
   if (view === "feed") renderFeed();
+  document.body.classList.toggle("on-home", view === "feed" && curated());
   scrollTo(0, 0);
 }
 document.querySelectorAll(".dock button").forEach((b) => {
@@ -1515,11 +1475,11 @@ function renderSources() {
   const sel = $("src-topic"), prev = sel.value;
   sel.textContent = "";
   for (const t of allTopics()) {
-    const o = el("option", null, `${t.short} — ${t.name}`);
+    const o = el("option", null, t.name);
     o.value = t.name;
     sel.append(o);
   }
-  const nw = el("option", null, "+ new topic…");
+  const nw = el("option", null, "+ New topic…");
   nw.value = "__new";
   sel.append(nw);
   if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
@@ -1531,7 +1491,7 @@ function renderSources() {
   $("src-count").textContent = myFeeds.feeds.length;
   if (!myFeeds.feeds.length) {
     const li = el("li");
-    li.append(el("span", "src-empty", customLoaded ? "none yet: add one above" : "loading…"));
+    li.append(el("span", "src-empty", customLoaded ? "None yet. Add one above." : "Loading…"));
     list.append(li);
   }
   for (const f of myFeeds.feeds) {
@@ -1539,7 +1499,7 @@ function renderSources() {
     const st = feedState(f);
     const meta = [f.topic, f.max_age_hours ? "slow" : "", f.keywords?.length ? `only: ${f.keywords.join(", ")}` : "", f.url]
       .filter(Boolean).join(" · ");
-    const rm = el("button", "btn danger", "rm");
+    const rm = el("button", "btn danger", "Remove");
     rm.type = "button";
     rm.onclick = () => removeFeed(f, rm);
     li.append(el("span", "nm", f.name || f.url), rm, el("span", "meta", meta), el("span", "st " + st.cls, st.text));
@@ -1554,7 +1514,7 @@ function renderSources() {
     const names = (t.feeds || []).filter((f) => !f.custom).map((f) => f.name);
     if (!names.length) continue;
     n += names.length;
-    box.append(el("h4", null, `${t.short} — ${t.name}`), el("p", null, names.join(" · ")));
+    box.append(el("h4", null, t.name), el("p", null, names.join(" · ")));
   }
   $("src-builtin-n").textContent = n;
 
@@ -1566,7 +1526,7 @@ function renderSources() {
   const pill = $("gh-status");
   pill.className = "pill" + (connected ? " ok" : "");
   pill.textContent = connected ? gh.repo.split("/")[1] || "on" : "off";
-  $("src-add").textContent = connected ? "add feed" : "add feed (connect github below first)";
+  $("src-add").textContent = connected ? "Add feed" : "Add feed (connect GitHub below first)";
   const name = encodeURIComponent("newsdex feeds");
   const desc = encodeURIComponent(`Lets the newsdex app edit custom_feeds.json in ${gh.repo || "your repo"}`);
   $("gh-token-link").href = `https://github.com/settings/personal-access-tokens/new?name=${name}&description=${desc}&contents=write`
@@ -1622,7 +1582,7 @@ $("src-form").onsubmit = async (e) => {
 
   const btn = $("src-add");
   btn.disabled = true;
-  btn.textContent = "saving…";
+  btn.textContent = "Saving…";
   try {
     await changeCustom((d) => {
       if (d.feeds.some((f) => normUrl(f.url) === normUrl(url))) return d; // added from another device meanwhile
@@ -1643,8 +1603,8 @@ $("src-form").onsubmit = async (e) => {
 async function removeFeed(f, btn) {
   if (btn.dataset.armed !== "1") { // two taps instead of a blocking confirm()
     btn.dataset.armed = "1";
-    btn.textContent = "sure?";
-    setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = ""; btn.textContent = "rm"; } }, 3000);
+    btn.textContent = "Sure?";
+    setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = ""; btn.textContent = "Remove"; } }, 3000);
     return;
   }
   if (!gh.token || !gh.repo) { toast("connect github first (below)"); return; }
@@ -1670,7 +1630,7 @@ $("gh-connect").onclick = async () => {
   if (!token) return invalid($("gh-token"), "paste the token");
   const btn = $("gh-connect");
   btn.disabled = true;
-  btn.textContent = "checking…";
+  btn.textContent = "Checking…";
   const old = { repo: gh.repo, token: gh.token };
   Object.assign(gh, { repo, token });
   try {
@@ -1688,7 +1648,7 @@ $("gh-connect").onclick = async () => {
     toast("not connected: " + err.message);
   }
   btn.disabled = false;
-  btn.textContent = "connect";
+  btn.textContent = "Connect";
   renderSources();
 };
 $("gh-disconnect").onclick = () => {
@@ -1722,11 +1682,11 @@ async function renderSettings() {
   } else if (sub) {
     status.textContent = "on";
     status.classList.add("ok");
-    help.textContent = `Push for AI-rated stories ≥${state.data.notifyMinScore ?? 8}.`;
+    help.textContent = `Alerts for stories the AI rates ${state.data.notifyMinScore ?? 8}+.`;
     $("push-json").value = JSON.stringify([sub.toJSON()]);
   } else {
     status.textContent = "off";
-    help.textContent = state.data.vapidPublicKey ? "Get pinged when something critical lands." : "Server keys missing: add the VAPID secrets.";
+    help.textContent = state.data.vapidPublicKey ? "Get a ping when something critical lands." : "Server keys missing: add the VAPID secrets.";
   }
 
   const ist = $("install-status"), ihelp = $("install-help");
@@ -1744,9 +1704,12 @@ async function renderSettings() {
   $("fb-read").textContent = Object.keys(state.read).length;
 
   const d = state.data;
-  $("about").textContent =
-    `${d.articles.length} stories (7 days) from direct RSS feeds · topics: ${topicMeta().map((t) => t.short).join(", ") || "—"} · ` +
-    `ai: ${aiMode() === "llm" ? d.ai?.model || "llm" : "offline (keyword mode)"} · synced ${d.updated ? since(d.updated) : "never"}.`;
+  const about = $("about");
+  about.textContent = "";
+  about.append(el("b", null, "newsdex"),
+    `${d.articles.length} stories this week from ${topicMeta().reduce((n, t) => n + (t.feeds?.length || 0), 0) || "your"} feeds`, el("br"),
+    `curated by ${aiMode() === "llm" ? d.ai?.model || "an LLM" : "keywords (AI offline)"} · updated ${d.updated ? since(d.updated) : "never"}`, el("br"),
+    "made by k1shr");
 }
 
 $("fb-export").onclick = () => {
@@ -1763,13 +1726,13 @@ $("fb-clear").onclick = () => {
   state.votes = {};
   store.set("votes", {});
   renderSettings();
-  toast("votes cleared");
+  toast("Votes cleared");
 };
 $("read-clear").onclick = () => {
   state.read = {};
   store.set("read", {});
   renderSettings();
-  toast("read history cleared");
+  toast("Read history cleared");
 };
 
 // ---------- start ----------
@@ -1777,7 +1740,6 @@ $("read-clear").onclick = () => {
 applyTheme();
 applyCompact();
 renderFilterButton();
-renderCmd();
 renderSavedBadge();
 const startView = new URLSearchParams(location.search).get("view");
 if (["saved", "settings"].includes(startView)) show(startView);

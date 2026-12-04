@@ -1,10 +1,11 @@
 // Service worker: makes newsdex installable + work offline, and shows push notifications.
 // Bump VERSION whenever you change index.html / style.css / app.js so phones update.
-const VERSION = "newsdex-v18";
+const VERSION = "newsdex-v20";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/badge-96.png",
-  "fonts/jetbrains-mono-400.woff2", "fonts/jetbrains-mono-600.woff2", "fonts/jetbrains-mono-800.woff2",
+  "fonts/inter-var.woff2", "fonts/instrument-serif-400.woff2", "fonts/instrument-serif-400-italic.woff2",
+  "fonts/jetbrains-mono-400.woff2", "fonts/jetbrains-mono-600.woff2",
 ];
 
 self.addEventListener("install", (e) => {
