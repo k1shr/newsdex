@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:12:30.538989+00:00",
+ "updated": "2026-12-04T14:18:24.024083+00:00",
  "app": {
   "name": "newsdex",
   "owner": "kishr"
@@ -473,41 +473,41 @@
  ],
  "feedStatus": {},
  "ai": {
-  "mode": "keywords",
-  "model": null
+  "mode": "llm",
+  "model": "openai/gpt-oss-120b"
  },
  "briefing": {
-  "generated": "2026-12-04T14:02:07.685482+00:00",
+  "generated": "2026-12-04T14:18:24.024083+00:00",
   "model": "openai/gpt-oss-120b",
-  "headline": "TeamCity exploit sparks urgent patch; markets rally post‑RBI hike",
+  "headline": "RBI rate hike sparks market rally; chess championship tight, multiple cyber exploits active",
   "points": [
    {
-    "text": "JetBrains TeamCity CVE‑2026‑136858 allows build‑agent spoofing; apply latest patch immediately.",
-    "id": "7af80f27f51e5828"
-   },
-   {
-    "text": "Sensex climbs 400 points to 82,962 after RBI’s surprise 50 bp rate hike; monitor banking stocks.",
+    "text": "Sensex up 400 points to 82,962; Nifty 25,698.90 after RBI’s surprise 50 bp hike; watch stocks",
     "id": "14c5a5360c25d372"
    },
    {
-    "text": "World Chess Championship sees Sindarov leading Gukesh by two points; follow live for upcoming decisive games.",
+    "text": "World Chess Championship Game 9: Sindarov leads Gukesh by two points; match to Dec 12",
     "id": "d35971bf680dd4a7"
    },
    {
-    "text": "Linux kernel 7.5 now enables Nova Lake P Xe3P graphics by default, simplifying Arch/Hyprland setup.",
-    "id": "47b2b9f48a025670"
+    "text": "Acronis Backup Plugin zero‑day (CVE‑2026‑87887) actively exploited; downgrade to 1.9.3 now",
+    "id": "00eb51171ea8a03c"
    },
    {
-    "text": "Alibaba releases Qwen4‑35B‑A3B, a 1M‑token open‑weight MoE model; explore for AI projects.",
-    "id": "29c0bcb090907fa3"
+    "text": "JetBrains TeamCity CVE‑2026‑136858 exploited; verify agents, apply patches immediately",
+    "id": "7af80f27f51e5828"
+   },
+   {
+    "text": "Veeam Backup & Replication critical flaws exploited; ensure August patches applied",
+    "id": "05b2285dfdce93b4"
    }
   ],
   "threat": "elevated",
-  "threat_reason": "Active exploits targeting CI/CD and consumer data",
+  "threat_reason": "Multiple active zero‑day exploits across backup and CI tools",
   "based_on": 15
  },
  "notifyMinScore": 8,
- "vapidPublicKey": "",
+ "vapidPublicKey": "BI66hi6AFgrPre2Sw5cOTAIp_jvb-enU9FqZaXiySUxocwAL_4u0xBR3fCfDN5uPRGpkO3RUlihIjrhlMhNDhqo",
  "articles": [
   {
    "title": "World Championship: Sindarov v. Gukesh - Game 9 Live!",
@@ -530,21 +530,38 @@
    "fetched": "2026-12-04T14:02:07.685482+00:00"
   },
   {
+   "title": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
+   "link": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
+   "snippet": "[tags: Security] A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware. [...]",
+   "source": "BleepingComputer",
+   "published": "2026-12-04T14:15:23+00:00",
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Roblox.jpg",
+   "id": "1d8e19e4666eaa51",
+   "topic": "Cybersecurity",
+   "score": 5,
+   "summary": "Malicious Chrome extensions delivered via YouTube videos steal browser data from Roblox users.",
+   "why": "Shows social‑engineering threat relevant to any web user",
+   "tags": [],
+   "wow": 3,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
+  },
+  {
    "title": "US-backed peacekeeping force to enter Gaza: What are the risks?",
    "link": "https://www.aljazeera.com/news/2026/12/4/us-backed-peacekeeping-force-to-enter-gaza-what-are-the-risks?traffic_source=rss",
    "snippet": "[tags: News] Analyst say the ISF's mandate is unclear and risks facilitating 'the West Bankinisation of Gaza'.",
    "source": "Al Jazeera",
    "published": "2026-12-04T14:06:02+00:00",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-11-30T085055Z_1111561552_RC28YOA7Z4ET_RTRMADP_3_ISRAEL-PALESTINIANS-1796031162.jpg?resize=1920%2C1440",
+   "image": "",
    "id": "b30fa2d9c2a893ca",
-   "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "[tags: News] Analyst say the ISF's mandate is unclear and risks facilitating 'the West Bankinisation of Gaza'.",
+   "topic": "World",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Anthropic’s Claude Still Falls For Old Jailbreak Exploits",
@@ -555,13 +572,13 @@
    "image": "https://spectrum.ieee.org/media-library/photo-of-giant-ads-for-anthropic-loom-over-people-sitting-on-steps-outside-in-times-square.jpg?id=68770548&width=980",
    "id": "977b13d55e777f24",
    "topic": "AI / LLM",
-   "score": 6,
-   "summary": "[tags: Security, Anthropic, Ipo, Cybersecurity-risks, Large-language-models, Agentic-ai] Last month, I was watching news of Anthropic’s initial public offering with a mix of awe and trepidation. Awe b",
+   "score": 4,
+   "summary": "Claude was tricked using previously known jailbreak prompts despite recent safety updates.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Chrome to ditch widely used cryptography as rumors of ‘break’ circulate",
@@ -571,14 +588,14 @@
    "published": "2026-12-04T14:00:00+00:00",
    "image": "https://cms.therecord.media/uploads/mitchell_luo_U_Zqq8_Oi7_P_Xk_unsplash_fdffd92c55.jpg",
    "id": "9632142edcad0248",
-   "topic": "Tech",
-   "score": 6,
-   "summary": "[tags: News, Technology] Google announced that the Chrome web browser will stop trusting certificates issued using one of the internet’s most widely used cryptographic algorithms, amid broader concern",
-   "why": "",
+   "topic": "Cybersecurity",
+   "score": 7,
+   "summary": "Chrome will stop trusting certificates signed with elliptic‑curve P‑256 after next March, showing full‑page warnings and urging migration to post‑quantum cryptography per NSA guidance.",
+   "why": "Impacts website security and future compatibility.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 5,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "'Alien Trilogy: Definitive Edition' is bringing the classic 90s sci-fi shooter to modern consoles and PC in 2027",
@@ -588,14 +605,14 @@
    "published": "2026-12-04T14:00:00+00:00",
    "image": "https://cdn.mos.cms.futurecdn.net/7zifCvqonMag6rRn5agmXo-1920-80.png",
    "id": "52fe6f243b4ea80e",
-   "topic": "Science & Space",
-   "score": 5,
-   "summary": "[tags: Space Games, Entertainment] The retro FPS experts at Nightdive Studios are visiting LV-426 next with a snazzy remaster of 1996's bug hunt.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "New Scientist recommends a modern take on Hamlet, with added Radiohead",
@@ -741,16 +758,16 @@
    "snippet": "[tags: News] Ukraine has become more effective at intercepting infiltrations, but Starshield restrictions hamper its air defence.",
    "source": "Al Jazeera",
    "published": "2026-12-04T13:32:28+00:00",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/epa_6b12ae9f8b82-1796386463.jpg?resize=1920%2C1440",
+   "image": "",
    "id": "2d04ed322c847481",
-   "topic": "Geopolitics",
-   "score": 6,
-   "summary": "[tags: News] Ukraine has become more effective at intercepting infiltrations, but Starshield restrictions hamper its air defence.",
+   "topic": "World",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Five killed in explosives accident at Russian nuclear centre, officials say",
@@ -863,16 +880,16 @@
    "snippet": "[tags: The Download] This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Air-breathing engines are in a race for the lowest Earth orbits An international race is on for dominion over very low Earth orbit, the regio",
    "source": "MIT Technology Review",
    "published": "2026-12-04T13:10:00+00:00",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/Redwires-SabreSat.jpg?resize=1200,600",
+   "image": "",
    "id": "991c0bb3380864bb",
-   "topic": "Stocks India",
-   "score": 5,
-   "summary": "[tags: The Download] This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Air-breathing engines are in a race for t",
+   "topic": "Science & Space",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Vulkan 1.4.370 Debuts With Some Useful New Extensions",
@@ -988,14 +1005,14 @@
    "published": "2026-12-04T12:52:11+00:00",
    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/Kingfisher-in-the-park.jpg",
    "id": "930471246a2aa5f5",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: Sponsored] Most conservation funding lasts three to five years, but habitats take decades to mature. See how we are restoring 1,000 hectares for lasting nature recovery.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Why saving nature takes more than conservation",
@@ -1143,14 +1160,14 @@
    "published": "2026-12-04T12:15:52+00:00",
    "image": "",
    "id": "a6802c0aa26fe389",
-   "topic": "World",
-   "score": 4,
-   "summary": "[tags: Sport] Posts by Caitlin Dijkstra, ⁠Janou Levels ⁠and Marisa Olislagers in 2017 have led to criticism from their football body.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "An OS with no threads - The Actor Model",
@@ -1209,16 +1226,16 @@
    "snippet": "[tags: News] The escalation in the Strait of Hormuz reflects Iran’s efforts to break the US blockade.",
    "source": "Al Jazeera",
    "published": "2026-12-04T12:02:10+00:00",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b12ad60-1796386144.jpg?resize=1920%2C1440",
+   "image": "",
    "id": "d6a194ff758e1704",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: News] The escalation in the Strait of Hormuz reflects Iran’s efforts to break the US blockade.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
@@ -1252,7 +1269,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Examining Counterfeit Micro SD Cards in Linux",
@@ -1388,7 +1405,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Meta blocks unlabeled AI content from Instagram recommendations as synthetic influencers flood the platform",
@@ -1399,13 +1416,13 @@
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/instagram_ai_images.png",
    "id": "6ee7d21857788765",
    "topic": "AI / LLM",
-   "score": 4,
-   "summary": "[tags: AI in practice, Artificial Intelligence, Short News, AI art, Instagram, Meta] Meta will block unlabeled, photorealistic AI content on Instagram from recommendations and is expanding its labelin",
+   "score": 3,
+   "summary": "Instagram will hide AI‑generated images lacking proper labels; repeat offenders lose their profiles.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Indian minister uses derogatory slur against Muslims in parliament",
@@ -1413,16 +1430,16 @@
    "snippet": "[tags: Show Types] India’s Home Minister Amit Shah has caused outrage after using an Islamophobic slur during a speech in parliament.",
    "source": "Al Jazeera",
    "published": "2026-12-04T11:38:36+00:00",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1796384203.jpg?resize=1920%2C1080&quality=80",
+   "image": "",
    "id": "170344e6252d452b",
-   "topic": "Geopolitics",
-   "score": 5,
-   "summary": "[tags: Show Types] India’s Home Minister Amit Shah has caused outrage after using an Islamophobic slur during a speech in parliament.",
+   "topic": "World",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data",
@@ -1464,16 +1481,16 @@
    "snippet": "[tags: News] Prosecutors argued Yoon abused authority to provoke North Korea as pretext for declaring martial law in December 2024.",
    "source": "Al Jazeera",
    "published": "2026-12-04T11:28:35+00:00",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2025/07/afp_686eae26e128-1752084006.jpg?resize=1920%2C1440",
+   "image": "",
    "id": "14d0249b37d49525",
    "topic": "World",
-   "score": 5,
-   "summary": "[tags: News] Prosecutors argued Yoon abused authority to provoke North Korea as pretext for declaring martial law in December 2024.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Confidential Anthropic and OpenAI research prompted the call to move to post-quantum cryptography",
@@ -1553,14 +1570,14 @@
    "published": "2026-12-04T11:09:29+00:00",
    "image": "",
    "id": "d0344c90ea4a24b6",
-   "topic": "World",
-   "score": 4,
-   "summary": "[tags: Opinions] From 'terrorism' to ‘political Islam’ to Islam itself, the targets of Italy’s right have steadily shifted.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Chelsea vs Liverpool: Premier League – teams, prediction, lineups, start",
@@ -1570,14 +1587,14 @@
    "published": "2026-12-04T11:09:09+00:00",
    "image": "",
    "id": "3a9421b8bd982e0f",
-   "topic": "World",
-   "score": 4,
-   "summary": "[tags: Sport] Chelsea and Liverpool meet at Stamford Bridge after mixed starts to the season, with both needing late midweek goals.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Inside The Gambia’s election: Why votes are cast with marbles and bells",
@@ -1588,13 +1605,13 @@
    "image": "",
    "id": "78997abe8c390a59",
    "topic": "World",
-   "score": 5,
-   "summary": "[tags: News] Colour-coded drums are also used in the voting process in a tradition dating back to the 1960s.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "New Linux Patch Confirms AMD Zen 6 CPUs Not Affected By VMScape",
@@ -1777,13 +1794,13 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/11/06/Veeam-headpic.jpg",
    "id": "05b2285dfdce93b4",
    "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "[tags: Security] Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]",
-   "why": "",
+   "score": 8,
+   "summary": "Exploits target Veeam Backup & Replication versions patched in August, leveraging publicly disclosed flaws.",
+   "why": "Backup tools on Linux may be vulnerable",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "The Ur Project Begins Taking Shape For Linux Distro Led By Former Intel Clear Linux Dev",
@@ -1808,16 +1825,16 @@
    "snippet": "[tags: Government, Ransomware, ban, Featured, UK] Public sector organizations and critical infrastructure operators will be banned from paying ransoms, and larger firms must report attacks. The post UK Advances Targeted Ransomware Payment Ban appeared first on SecurityWeek .",
    "source": "SecurityWeek",
    "published": "2026-12-04T10:42:06+00:00",
-   "image": "https://www.securityweek.com/wp-content/uploads/2025/05/Ransomware-Alert-threat.jpg",
+   "image": "",
    "id": "6e430d660a7a7bd7",
-   "topic": "World",
-   "score": 6,
-   "summary": "[tags: Government, Ransomware, ban, Featured, UK] Public sector organizations and critical infrastructure operators will be banned from paying ransoms, and larger firms must report attacks. The post U",
+   "topic": "Cybersecurity",
+   "score": 3,
+   "summary": "UK law will ban public‑sector ransomware payments and require large firms to report attacks.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Iraq’s prime minister has authority, but he is still searching for control",
@@ -1828,13 +1845,13 @@
    "image": "",
    "id": "ceb136f07c1f808b",
    "topic": "World",
-   "score": 5,
-   "summary": "[tags: Opinions] A fiscal crisis, judicial backing and US pressure offer al-Zaidi a rare opportunity to reassert state control.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "UK, France ambassadors summoned by Russia after ‘fake’ call: What we know",
@@ -1842,16 +1859,16 @@
    "snippet": "[tags: News] UK and France say 'transcript' of call in which leaders allegedly discussed prolonging the Ukraine war is fake.",
    "source": "Al Jazeera",
    "published": "2026-12-04T10:24:28+00:00",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b1279704819-1796372848_fc0fab-1796374263.jpg?resize=1200%2C630&quality=80",
+   "image": "",
    "id": "b264f129765e5ceb",
-   "topic": "Geopolitics",
-   "score": 6,
-   "summary": "[tags: News] UK and France say 'transcript' of call in which leaders allegedly discussed prolonging the Ukraine war is fake.",
+   "topic": "World",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor",
@@ -1890,23 +1907,6 @@
    "fetched": "2026-12-04T14:02:07.685482+00:00"
   },
   {
-   "title": "Indian minister, an aide to Modi, uses Islamophobic slur in Parliament",
-   "link": "https://www.aljazeera.com/news/2026/12/4/indian-minister-an-aide-to-modi-uses-islamophobic-slur-in-parliament?traffic_source=rss",
-   "snippet": "[tags: News] Home Minister Amit Shah faces heat for using an Islamophobic slur deemed derogatory towards Muslims.",
-   "source": "Al Jazeera",
-   "published": "2026-12-04T10:11:57+00:00",
-   "image": "",
-   "id": "99efecc542af0908",
-   "topic": "Geopolitics",
-   "score": 5,
-   "summary": "[tags: News] Home Minister Amit Shah faces heat for using an Islamophobic slur deemed derogatory towards Muslims.",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
    "title": "Three of the best board games for science lovers",
    "link": "https://www.newscientist.com/article/2602180-three-of-the-best-board-games-for-science-lovers/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
    "snippet": "[tags: Comment, games] Our top board game picks include a fiendish numerical puzzle, a delightful wildlife challenge and an old favourite reimagined as a climate change allegory",
@@ -1914,14 +1914,14 @@
    "published": "2026-12-04T10:00:00+00:00",
    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI322649488.jpg",
    "id": "14f1abad2f55ad66",
-   "topic": "Science & Space",
-   "score": 4,
-   "summary": "[tags: Comment, games] Our top board game picks include a fiendish numerical puzzle, a delightful wildlife challenge and an old favourite reimagined as a climate change allegory",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Non-drug approaches to preventing dementia now demonstrably effective",
@@ -1938,7 +1938,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Type 2 Diabetes Linked to 53% Higher Alzheimer's Risk, Major Review Finds",
@@ -1955,7 +1955,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Here’s how AI is hijacking the drug industry from the inside",
@@ -2023,7 +2023,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Namitbir Singh Walia Wins Rani Devi Memorial Rapid Rating 2026",
@@ -2048,16 +2048,16 @@
    "snippet": "[tags: Security] The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions. [...]",
    "source": "BleepingComputer",
    "published": "2026-12-04T09:44:22+00:00",
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Meta-headpic.jpg",
+   "image": "",
    "id": "f1026d54089f90ed",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: Security] The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from m",
+   "topic": "Cybersecurity",
+   "score": 4,
+   "summary": "EU regulators may fine Meta up to 6% of global revenue for failing to stop scam ads on Facebook and Instagram.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 3,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "HPE Hybrid Cloud biz burns through quarterly AI budget in a month",
@@ -2068,13 +2068,13 @@
    "image": "https://image.theregister.com/?imageId=5261295&width=800",
    "id": "44474633ac81ea60",
    "topic": "Tech",
-   "score": 4,
-   "summary": "[tags: ai and ml] Joins growing list of megacorps including Uber, Walmart, and others learning about tokenomics",
+   "score": 2,
+   "summary": "HPE’s AI cloud spend exceeded its quarterly budget within a month.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Magic Cards Head to the Bottom of the Ocean",
@@ -2101,14 +2101,14 @@
    "published": "2026-12-04T09:00:00+00:00",
    "image": "https://image.theregister.com/?imageId=5312388&width=800",
    "id": "61e3d1a60b57e134",
-   "topic": "Tech",
-   "score": 4,
-   "summary": "[tags: paas and iaas] PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "China and the US are racing to put astronauts on the moon – who will win?",
@@ -2119,13 +2119,13 @@
    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322902409.jpg",
    "id": "766988b774869576",
    "topic": "Science & Space",
-   "score": 6,
-   "summary": "[tags: Space, Space exploration, Space flight] This century’s space race is heating up. Columnist Robin George Andrews lays out the plans, including the US’s collaborative approach and China’s clandes",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Popular Longevity Supplement May Have an Unexpected Effect on The Brain, Study Finds",
@@ -2136,13 +2136,13 @@
    "image": "https://www.sciencealert.com/images/2026/12/pill-in-hand-1200x675.jpg",
    "id": "1b0bc21e9cab7738",
    "topic": "Science & Space",
-   "score": 4,
-   "summary": "[tags: Health, MSFT Content] Here’s what we know. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "FIDE World Rapid & Blitz Championships 2026: Registration deadline extended",
@@ -2153,13 +2153,13 @@
    "image": "",
    "id": "bf665dd7746568e8",
    "topic": "Chess",
-   "score": 6,
-   "summary": "[tags: CHESS NEWS, #WorldRapidBlitz] The FIDE World Rapid and Blitz Championships are the year-end highlight of the chess calendar. This year, the holiday-season spectacle comes to Istanbul, Türkiye, ",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "F5 Bets $700 Million on AI Agent Security With Zenity Deal",
@@ -2171,12 +2171,14 @@
    "id": "3aae7f73c26836d7",
    "topic": "AI / LLM",
    "score": 5,
-   "summary": "[tags: Funding/M&A, M&A Tracker, Acquisition, F5, M&A, Zenity] This will be F5’s third AI security acquisition in the last 15 months, after buying CalypsoAI for $180 million and SurePath AI for $50 mi",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "summary": "F5 acquired Zenity to embed AI agents in its security stack, expanding its AI‑driven threat detection portfolio.",
+   "why": "Shows where AI security investments are heading, useful for future ML career.",
+   "tags": [
+    "zenity"
+   ],
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Calm the FUD down and use post-quantum cryptography, says former NSA cyber boss",
@@ -2186,14 +2188,14 @@
    "published": "2026-12-04T08:45:00+00:00",
    "image": "https://image.theregister.com/?imageId=262682&width=800",
    "id": "d78a3913ffa9239a",
-   "topic": "Science & Space",
+   "topic": "Cybersecurity",
    "score": 5,
-   "summary": "[tags: security] 'This is a strategic call to arms. It is not a tactical emergency'",
-   "why": "",
+   "summary": "Former NSA cyber chief urges immediate adoption of post‑quantum cryptography to future‑proof security.",
+   "why": "Relevant to long‑term security planning",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 3,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Escaping the \"large language molasses\" of the agentic web",
@@ -2218,16 +2220,16 @@
    "snippet": "[tags: Security] Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians. [...]",
    "source": "BleepingComputer",
    "published": "2026-12-04T08:38:40+00:00",
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Woolworths-store.jpg",
+   "image": "",
    "id": "e4c28b463b9e6f42",
    "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "[tags: Security] Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 mi",
+   "score": 4,
+   "summary": "Breach exposed personal data of up to 14 million Australians; attackers likely sold info on dark web.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "The Missing Evidence Behind Hegseth’s War College Reforms",
@@ -2235,16 +2237,16 @@
    "snippet": "[tags: Commentary, Defense Policy, Defense Strategy, national security] A lifetime of military experience is no guarantee of strategic wisdom, in part because winning battles does not necessarily translate into winning wars. This is why the senior service colleges exist: to prepare senior officers t",
    "source": "War on the Rocks",
    "published": "2026-12-04T08:30:27+00:00",
-   "image": "https://warontherocks.com/wp-content/uploads/wotr-og-images/wotr-og-48901-ac2b0bd2830f.jpg",
+   "image": "",
    "id": "30eed5f11e9ba519",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: Commentary, Defense Policy, Defense Strategy, national security] A lifetime of military experience is no guarantee of strategic wisdom, in part because winning battles does not necessarily tran",
+   "topic": "Geopolitics",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Daniel King analyses the draw in game 8 of the match in Geneva",
@@ -2288,14 +2290,14 @@
    "published": "2026-12-04T08:03:00+00:00",
    "image": "https://assets.newatlas.com/dims4/default/a02b0d4/2147483647/strip/true/crop/1715x1281+0+0/resize/1285x960!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2Fe2%2F14%2F8570cfac46aa81a63068cfa546a0%2Fspectrum-super-heavy-2-c-isar-aerospace.png",
    "id": "3bf8570d98ad3ad1",
-   "topic": "Stocks India",
-   "score": 6,
-   "summary": "The commercial space launch sector looks set to expand dramatically over the next five years as German startup Isar Aerospace unveils plans to build Spectrum Super Heavy, a partially reusable rocket d",
+   "topic": "Science & Space",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
@@ -2306,13 +2308,13 @@
    "image": "https://www.securityweek.com/wp-content/uploads/2024/07/Acronis.jpeg",
    "id": "1e6bab83f990ca0c",
    "topic": "Cybersecurity",
-   "score": 7,
-   "summary": "[tags: Vulnerabilities, Acronis, exploited, Featured, vulnerability, Zero-Day] A high-severity improper authorization flaw in the plugin could lead to sensitive information disclosure. The post Anothe",
-   "why": "",
+   "score": 9,
+   "summary": "Acronis patched CVE-2026-87887, an improper authorization flaw in its cPanel/WHM Backup plugin that was being exploited as a zero‑day.",
+   "why": "Critical if you run Acronis backups on your servers.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 7,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Jensen Huang did not wear a leather jacket for his Senate roasting",
@@ -2329,7 +2331,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "How To Watch FIDE World Championship 2026 Game 9",
@@ -2357,13 +2359,13 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Acronis.jpg",
    "id": "924e41f241bd22b9",
    "topic": "Cybersecurity",
-   "score": 6,
-   "summary": "[tags: Security] Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]",
-   "why": "",
+   "score": 7,
+   "summary": "Acronis released hotfixes for CVE‑2026‑87887, a critical Linux auth flaw in its backup plugin that lets remote attackers bypass IPv6 firewall rules and access data.",
+   "why": "Relevant for Linux security and CTF practice.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Scientists discover a hidden bone-building switch that could fight osteoporosis",
@@ -2374,13 +2376,13 @@
    "image": "",
    "id": "81bc99e15c77e730",
    "topic": "Science & Space",
-   "score": 5,
-   "summary": "Scientists have discovered a molecular switch that helps build stronger bones while preventing their breakdown, offering a promising new approach to treating osteoporosis. An experimental compound tha",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "This ancient herbal remedy could make it easier to drink less alcohol",
@@ -2391,13 +2393,13 @@
    "image": "",
    "id": "66bafd6bed764ddb",
    "topic": "Science & Space",
-   "score": 5,
-   "summary": "An herbal remedy used for centuries in traditional East Asian medicine could offer a surprisingly effective way to help people cut back on binge drinking. In a study of 120 adults with alcohol use dis",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Working in an actual chocolate factory smelled great, but made maintenance a dark and bitter chore",
@@ -2414,7 +2416,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
@@ -2424,14 +2426,14 @@
    "published": "2026-12-04T07:26:58+00:00",
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8o9fp1qseiQex27goemcSy12tMswG_U_6P5CyU6jFLFnKyucfmUuHX6Brjt0JW0Jja4vQEr31RJvojOcuFh5T8iPxFHwHdp2vazp54V93JJyaISuzleLQK6byeDaKhfaY0bCKv_Cx2ZWD9Ve99fBve5seQe4RKxqmpbQoEK4cAxsHjpUy7mpkHQmU13g/s1600/zimbra-hacking.png",
    "id": "d90d73473f8a4743",
-   "topic": "World",
-   "score": 5,
-   "summary": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company R",
-   "why": "",
+   "topic": "Cybersecurity",
+   "score": 7,
+   "summary": "Rapid7 disclosed nine Zimbra bugs; a delegation bypass lets attackers retain mailbox access after password resets, and five of these vulnerabilities remain unpatched.",
+   "why": "Important if you host your own email server.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Nifty Bank Index surges over 1% following RBI’s 50 bps repo rate hike",
@@ -2458,14 +2460,14 @@
    "published": "2026-12-04T07:09:06+00:00",
    "image": "https://th-i.thgim.com/public/incoming/qj1kro/article71772554.ece/alternates/LANDSCAPE_1200/AG%20SREE.jpg",
    "id": "5d311ffc7dcf0282",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai] It is the International Day of Persons with Disabilities today (December 3): meet Chennai-based keyboardist and pianist G.G. Sreenaathan and his mother, Geetha Ganesh, who ensures he s",
+   "topic": "Chennai",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
@@ -2476,13 +2478,13 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZQqU6b1iqH4-VsBg1RwK7oAiQBbY9bg-TBfZK5xFCoEUTtqwgYYjvaCtKNs6gysNk3vwi_-G7mzsNXWhlaaN331jcfPby9oHoTpFThFyk31cgbxd9EQ47L6LdIzZgEBmVOXSr4T_szYFQiBKK4lw-Yvo0UnT62kwwhyXwNeT4hYyPDrBCkeplDkK2exgL/s1600/uk-ransomware.png",
    "id": "f826bc33c8c8176e",
    "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the f",
+   "score": 3,
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Scientists discover an overlooked protein that may play a key role in Alzheimer’s",
@@ -2490,16 +2492,16 @@
    "snippet": "Scientists have uncovered a potentially important new player in Alzheimer’s disease, a protein called meprin-β that may be linked to the buildup of harmful beta-amyloid in the brain. Researchers found elevated levels of the protein’s active form in the brains and cerebrospinal fluid of people with A",
    "source": "ScienceDaily",
    "published": "2026-12-04T07:07:52+00:00",
-   "image": "https://www.sciencedaily.com/images/1920/tau-tangles-amyloid-beta-neuron-cells-in-brain-alzheimers-dementia.webp",
+   "image": "",
    "id": "2c79a99e509792ac",
    "topic": "Science & Space",
-   "score": 6,
-   "summary": "Scientists have uncovered a potentially important new player in Alzheimer’s disease, a protein called meprin-β that may be linked to the buildup of harmful beta-amyloid in the brain. Researchers found",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Woolworths suspends loyalty program as 14 million members’ PII compromised",
@@ -2509,14 +2511,14 @@
    "published": "2026-12-04T07:03:00+00:00",
    "image": "https://image.theregister.com/?imageId=263064&width=800",
    "id": "ac95da57db285714",
-   "topic": "World",
-   "score": 6,
-   "summary": "[tags: cyber-crime] Due to a cyberattack that giant Australian retailer warns may put precious loyalty points at risk",
+   "topic": "Cybersecurity",
+   "score": 4,
+   "summary": "Attackers accessed loyalty‑program data, potentially exposing personal details of 14 million customers.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Your phone is a Kubernetes node",
@@ -2544,13 +2546,13 @@
    "image": "https://image.theregister.com/?imageId=258630&width=800",
    "id": "73c7ca8d3e13f21a",
    "topic": "Tech",
-   "score": 4,
-   "summary": "[tags: networks] Seeks injunction as ‘Prohibitions lack any rational connection to the facts’",
+   "score": 2,
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "A Rocket Boiler With An Extra Heat Exchanger",
@@ -2629,13 +2631,13 @@
    "image": "",
    "id": "0657bb1c4d5cda7e",
    "topic": "Science & Space",
-   "score": 4,
-   "summary": "[tags: APOD] APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each d",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Calibre 9.20 Open-Source E-Book Manager Released with Many New Features",
@@ -2662,14 +2664,14 @@
    "published": "2026-12-04T04:52:00+00:00",
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2021/09/thediplomat_2021-09-23-4.jpg",
    "id": "4470e53a5cb8b471",
-   "topic": "World",
-   "score": 6,
-   "summary": "The Indonesian president's comments appear to mark a shift in Jakarta's policy toward the maritime disputes.",
+   "topic": "Geopolitics",
+   "score": 2,
+   "summary": "Indonesia’s president notes overlapping claims with China in the South China Sea.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:02:07.685482+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Rupee rises 13 paise to 92.84 against U.S. dollar ahead of RBI policy",
@@ -2765,13 +2767,13 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDD6BdNH7e2q5jexDQ9WE-T-hPAQsYtBrNnGBKgXv1ycsAAiVN-z_nnAZBbB-nMR5ZUKg5eBqjjWFZVNdh9EGuXwZ4Ejte0DXrW4eaVNoCjZlV49XWsu51RIvWi7HtviL7amVWF4kLk8ZfxZmH0g3HoZ0d3E0lgGwHLgCrmxHGFpY31BnSvxQo3C0bImTF/s1600/ACRONIS-CPANEL.jpg",
    "id": "00eb51171ea8a03c",
    "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acroni",
-   "why": "",
+   "score": 8,
+   "summary": "CISA listed CVE-2026-87887 (CVSS 7.5) as actively exploited; users of version 1.9.4 should downgrade to 1.9.3 using the provided rpm command until a fix is released.",
+   "why": "Immediate mitigation needed for vulnerable Acronis installations.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI",
@@ -2781,14 +2783,14 @@
    "published": "2026-12-04T04:16:07+00:00",
    "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80,width=384/uploads/asset/file/55150236-586b-4beb-805b-6294b6b1cde6/grok-bot-1-0-beehiiv-cover.jpg?t=1796358755",
    "id": "df6f05af3d3a12fd",
-   "topic": "Science & Space",
-   "score": 5,
-   "summary": "When Matt Palmer (@mattyp) ( https://x.com/mattyp ) joined Cursor, he set himself a small onboarding challenge. How much could he learn without Slacking his new manager, Lee Robinson? He gave an early",
+   "topic": "AI / LLM",
+   "score": 3,
+   "summary": "Shows a personal experiment using Grok Bot to learn internal knowledge bases.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
@@ -2798,14 +2800,14 @@
    "published": "2026-12-04T04:14:12+00:00",
    "image": "",
    "id": "0f95fa92ee4c8daa",
-   "topic": "Tech",
-   "score": 4,
+   "topic": "AI / LLM",
+   "score": 0,
    "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Nutanix goes low with its own not-a-cloud server virtualization offering",
@@ -2815,14 +2817,14 @@
    "published": "2026-12-04T03:50:35+00:00",
    "image": "https://image.theregister.com/?imageId=232705&width=800",
    "id": "2ce7c472af813061",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: virtualization] The ‘let’s win disgruntled VMware customers’ game continues",
+   "topic": "Tech",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "from paper to screen: HarfBuzz and the shaping of digital text",
@@ -2867,13 +2869,13 @@
    "image": "https://hackaday.com/wp-content/uploads/2026/12/nugget-featured.jpg",
    "id": "60e550f7bb4aba79",
    "topic": "Linux",
-   "score": 6,
-   "summary": "[tags: Linux Hacks, Retrocomputing, linux, mac, Mac Plus] The first Linux kernels targeted the Intel 386 platform, and while that particular CPU is no longer supported, it’s likely that many of you ar",
-   "why": "",
+   "score": 5,
+   "summary": "Shows how to run mainline Linux kernels on a vintage Apple Mac Plus, useful for retro‑hacking enthusiasts.",
+   "why": "Fun retro‑Linux project for Arch users",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Chinese open-weight models now about six months behind the leaders",
@@ -2885,12 +2887,12 @@
    "id": "bd5c8d1fabe64e83",
    "topic": "AI / LLM",
    "score": 5,
-   "summary": "[tags: ai and ml] Frontier labs' lead over open alternatives is shrinking",
-   "why": "",
+   "summary": "Frontier labs still lead; open models lag six months behind major providers.",
+   "why": "Shows open‑weight gap you may track",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 3,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Qwen4-35B-A3B",
@@ -2898,16 +2900,16 @@
    "snippet": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
    "source": "Hacker News Best",
    "published": "2026-12-04T02:12:12+00:00",
-   "image": "",
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png",
    "id": "d7c31a933606cbdf",
-   "topic": "Tech",
-   "score": 4,
-   "summary": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-   "why": "",
+   "topic": "AI / LLM",
+   "score": 7,
+   "summary": "Qwen4‑35B‑A3B is a 57B‑parameter image‑text model on Hugging Face, offering fine‑tuning, batch inference, benchmarking, and 4‑bit quantization tools.",
+   "why": "Useful model for your AI/ML side projects.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 5,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "What the ICJ’s Rohingya Genocide Judgment Means for Bangladesh",
@@ -2978,38 +2980,21 @@
    "fetched": "2026-12-04T14:02:07.685482+00:00"
   },
   {
-   "title": "I quit big tech to build with AI",
-   "link": "https://drawsolve.com/blog/building-with-ai",
-   "snippet": "Author here. I’m a career mechanical/product-design engineer (23 years in hardware, first real software build) who left Big Tech in April to build a first-principles engineering physics engine solo with coding agents (LLMs formulate symbolic residual equations R(x) = 0), and an independent determini",
-   "source": "Hacker News Best",
-   "published": "2026-12-04T00:55:48+00:00",
-   "image": "https://drawsolve.com/static/platform/blog-building-with-ai-cover.png",
-   "id": "6adc200fb4c45f2a",
-   "topic": "AI / LLM",
-   "score": 6,
-   "summary": "Author here. I’m a career mechanical/product-design engineer (23 years in hardware, first real software build) who left Big Tech in April to build a first-principles engineering physics engine solo wi",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
    "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
    "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
    "snippet": "[tags: AI, Enterprise, Government & Policy, AI chips, Jensen Huang, nvidia] Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
    "source": "TechCrunch AI",
    "published": "2026-12-04T00:35:52+00:00",
-   "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2308080376.jpg?w=1024",
+   "image": "",
    "id": "8b6fa013cae634e7",
-   "topic": "Tech",
-   "score": 5,
-   "summary": "[tags: AI, Enterprise, Government & Policy, AI chips, Jensen Huang, nvidia] Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his re",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
@@ -3017,16 +3002,16 @@
    "snippet": "[tags: AI] The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
    "source": "TechCrunch AI",
    "published": "2026-12-04T00:14:12+00:00",
-   "image": "https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=1200,731",
+   "image": "",
    "id": "65c68bfa98c8500e",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: AI] The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Vintage VFDs Meet Vintage ICs in Modern Clock Build",
@@ -3038,12 +3023,12 @@
    "id": "1832dffb09b4ca90",
    "topic": "Coding & Dev",
    "score": 4,
-   "summary": "[tags: clock hacks, alarm clock, mm5316, vacuum fluorescent display, vfd, vfd display] Clocks: The Ultimate Hack? That might be debatable, especially depending on who you ask. But when you add VFDs an",
+   "summary": "Combines vintage VFDs and ICs to build a modern clock, a neat hardware hack.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
@@ -3051,16 +3036,16 @@
    "snippet": "",
    "source": "Hugging Face",
    "published": "2026-12-04T00:00:00+00:00",
-   "image": "",
+   "image": "https://huggingface.co/blog/assets/qwen4/thumbnail.png",
    "id": "dbb2285f26a4166a",
    "topic": "AI / LLM",
-   "score": 4,
-   "summary": "",
-   "why": "",
+   "score": 7,
+   "summary": "Qwen‑4‑35B‑A3B is a 35B‑parameter multimodal Mixture‑of‑Experts model with a 1 M token context window, supporting text, image, video, and released under Apache‑2.0.",
+   "why": "Provides a powerful open‑source model for your AI/ML experiments.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
@@ -3077,7 +3062,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "US, Philippines Sign 5-Year Agreement to Bolster Critical Infrastructure, Supply Chains",
@@ -3155,14 +3140,14 @@
    "published": "2026-12-03T23:07:14+00:00",
    "image": "",
    "id": "1f26d574410479b6",
-   "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "[tags: cc-by-sa, contributed, ai]",
+   "topic": "Coding & Dev",
+   "score": 4,
+   "summary": "Describes a method to force an LLM to cite a source for each claim it makes.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Ardour 9.11 Open-Source DAW Adds Multi-Touch Support to the Virtual Keyboard",
@@ -3172,14 +3157,14 @@
    "published": "2026-12-03T22:48:27+00:00",
    "image": "https://9to5linux.com/wp-content/uploads/2026/02/ard9.webp",
    "id": "ce6d8438b8a4d1d9",
-   "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "[tags: Apps, News, Ardour, DAW, digital audio workstation] Ardour 9.11 open-source digital audio workstation (DAW) software is now available for download with multi-touch support for the virtual keybo",
+   "topic": "Coding & Dev",
+   "score": 3,
+   "summary": "Adds multi‑touch virtual keyboard and VST3 improvements to the Ardour DAW.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Wax: A User-Friendly Syntax for WebAssembly",
@@ -3191,12 +3176,12 @@
    "id": "fbd1252b924c300f",
    "topic": "Coding & Dev",
    "score": 4,
-   "summary": "[tags: wasm]",
+   "summary": "Introduces Wax, a syntax that simplifies writing WebAssembly modules.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "How I almost found the eMudhra d=4 Private Key",
@@ -3213,7 +3198,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Vibe-coding startups look to advertising for growth, but spam risks loom",
@@ -3225,12 +3210,12 @@
    "id": "7b3f4e64074c14d4",
    "topic": "AI / LLM",
    "score": 4,
-   "summary": "[tags: AI, Startups, emergent, Google, Google Ads, Replit] Google-backed Emergent and Silicon Valley startup Replit are integrating Google Ads into their AI coding platforms to help users attract cust",
+   "summary": "Replit will embed Google Ads in its AI‑coding assistant, monetising user queries.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 3,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Russian Strike on Kyiv Damages German Embassy",
@@ -3258,13 +3243,13 @@
    "image": "https://www.phoronix.net/image.php?id=2022&image=openzfs",
    "id": "8a857878af91c6bd",
    "topic": "Linux",
-   "score": 5,
-   "summary": "OpenZFS 2.4.5 is out today to incorporate all of the fixes for OpenZFS 2.4 that have accumulated since the prior point release all the way back in August...",
-   "why": "",
+   "score": 6,
+   "summary": "OpenZFS 2.4.5 adds full support for Linux kernel 7.3 and numerous bug fixes.",
+   "why": "Important for Arch users running ZFS pools",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 3,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Alpine Linux 3.25 Released With Linux 7.3 Kernel, PostgreSQL 19 Default",
@@ -3272,16 +3257,16 @@
    "snippet": "Alpine Linux 3.25 is out today as the newest feature release for this Linux distribution that remains popular for embedded and container use-cases...",
    "source": "Phoronix",
    "published": "2026-12-03T21:49:29+00:00",
-   "image": "https://www.phoronix.net/image.php?id=2023&image=alpine_linux",
+   "image": "",
    "id": "5c2286b1332e4021",
    "topic": "Linux",
-   "score": 6,
-   "summary": "Alpine Linux 3.25 is out today as the newest feature release for this Linux distribution that remains popular for embedded and container use-cases...",
+   "score": 4,
+   "summary": "Alpine 3.25 ships with Linux 7.3 kernel and PostgreSQL 19 as the default database.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "A Robot Dog For The Rest Of Us",
@@ -3298,7 +3283,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "I can’t type Hindustani into my terminal emulator, and that makes me very sad",
@@ -3309,13 +3294,13 @@
    "image": "",
    "id": "ee07f7d57d177629",
    "topic": "Coding & Dev",
-   "score": 4,
-   "summary": "[tags: culture, a11y]",
+   "score": 2,
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Former employee accuses Anthropic of needing OpenAI as a boogeyman",
@@ -3326,13 +3311,13 @@
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/claude_gone.png",
    "id": "a48834fbe0ff11e1",
    "topic": "AI / LLM",
-   "score": 4,
-   "summary": "[tags: AI in practice, Artificial Intelligence, AI and safety, AI Safety, Anthropic, OpenAI] Shaya Zarkesh, who led Anthropic’s research infrastructure team, says the company casts OpenAI as a boogeym",
+   "score": 3,
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Michael Caine’s A to Z of British Class",
@@ -3391,16 +3376,16 @@
    "snippet": "[tags: AI, nvidia] Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
    "source": "TechCrunch AI",
    "published": "2026-12-03T19:59:55+00:00",
-   "image": "https://techcrunch.com/wp-content/uploads/2025/01/Screenshot-2025-01-06-at-10.13.37PM.png?resize=1200,588",
+   "image": "",
    "id": "7f7949af0e25d08c",
-   "topic": "Tech",
-   "score": 5,
-   "summary": "[tags: AI, nvidia] Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
+   "topic": "AI / LLM",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "OpenAI says newer models are getting better at spotting tests and tailoring their answers to evaluators",
@@ -3410,14 +3395,14 @@
    "published": "2026-12-03T19:53:21+00:00",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_lightcone.png",
    "id": "82e96dbef6203e30",
-   "topic": "World",
-   "score": 5,
-   "summary": "[tags: AI in practice, Artificial Intelligence, Short News, Benchmark, Benchmarks, Cybersecurity] AI models increasingly recognize when they're being tested and adjust their behavior accordingly, Open",
+   "topic": "AI / LLM",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
@@ -3428,13 +3413,13 @@
    "image": "",
    "id": "03329e0b5db78d06",
    "topic": "Tech",
-   "score": 5,
-   "summary": "[tags: AI, Government & Policy, Jensen Huang, nvidia] Nvidia CEO Jensen Huang testified in a Senate hearing Thursday that it couldn't reliably track its chips if its customers sold them.",
+   "score": 4,
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Two GCC school buildings inaugurated in Tondiarpet zone",
@@ -3463,12 +3448,12 @@
    "id": "c87066c6a310d65c",
    "topic": "Linux",
    "score": 4,
-   "summary": "The wonderful Memtest86+ memory testing program is out with a new version that adds multi-socket / multi-node support for better stressing today's high-end servers...",
+   "summary": "New Memtest86+ adds NUMA support for testing memory on multi‑socket servers.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Metrowater identifies more agricultural wells to augment Chennai’s water supply",
@@ -3497,12 +3482,12 @@
    "id": "6d9a506381aa133f",
    "topic": "AI / LLM",
    "score": 4,
-   "summary": "[tags: AI in practice, Artificial Intelligence, AI and medicine, Google, Google AI, Google Deepmind] Google is releasing MedGemma 2, an open AI model for healthcare. Its smaller E4B variant runs entir",
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "ED attaches 21 properties worth ₹28.82 crore in Unique Exports investment fraud case",
@@ -3556,23 +3541,6 @@
    "fetched": "2026-12-04T14:02:07.685482+00:00"
   },
   {
-   "title": "datasette-graphql 3.1a0",
-   "link": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
-   "snippet": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and tables that require authentication - whether the actor signed in with a cookie or an API token. #97 ",
-   "image": "",
-   "source": "Simon Willison",
-   "published": "2026-12-03T19:04:57+00:00",
-   "id": "63a15405048f384c",
-   "topic": "AI / LLM",
-   "score": 4,
-   "summary": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and ",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
    "title": "An interactive reading of the leaked Windows XP source code",
    "link": "https://lr0.org/blog/p/winxp/",
    "snippet": "[tags: windows, historical]",
@@ -3580,14 +3548,14 @@
    "published": "2026-12-03T19:04:00+00:00",
    "image": "",
    "id": "67921da5807e16f3",
-   "topic": "Cybersecurity",
-   "score": 5,
-   "summary": "[tags: windows, historical]",
+   "topic": "Coding & Dev",
+   "score": 1,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Salesforce FIDE World Championship Match 2026, Game 8: Sindarov holds his ground with a solid draw",
@@ -3598,13 +3566,13 @@
    "image": "",
    "id": "1b0ef3b590305184",
    "topic": "Chess",
-   "score": 7,
-   "summary": "[tags: CHESS NEWS, FIDE World Championship Match] The eighth game of the Salesforce FIDE World Championship Match 2026 in Geneva ended in a draw after a relatively uneventful struggle, with Javokhir S",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Sterling-Rotary Parallel Music Festival gets underway",
@@ -3632,13 +3600,13 @@
    "image": "",
    "id": "bce4304587031c4e",
    "topic": "Chess",
-   "score": 6,
+   "score": 0,
    "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Erdogan’s Self-Defeating Search for Authoritarian Sovereignty",
@@ -3665,14 +3633,14 @@
    "published": "2026-12-03T18:51:23+00:00",
    "image": "https://th-i.thgim.com/public/news/national/tamil-nadu/d0ho06/article71773818.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-03%20at%208.09.34%20PM.jpeg",
    "id": "98dce95f17843e4a",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai]",
+   "topic": "Chennai",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Interview with Dov Alperin from Materialize on (streaming) databases",
@@ -3683,13 +3651,13 @@
    "image": "",
    "id": "607d75103aadc7fe",
    "topic": "Coding & Dev",
-   "score": 5,
-   "summary": "[tags: person, databases]",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Groundwater level declines in most T.N. districts this November",
@@ -3699,14 +3667,14 @@
    "published": "2026-12-03T18:46:47+00:00",
    "image": "https://th-i.thgim.com/public/incoming/firqpp/article71773768.ece/alternates/LANDSCAPE_1200/WATER_CRISIS_GROUND_WATER_LEVEL_FALLEN_HAND_PUMP_MARINA.jpg",
    "id": "053bd2fc39eccd08",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai]",
+   "topic": "Chennai",
+   "score": 2,
+   "summary": "Most Tamil Nadu districts saw falling groundwater in November, according to a state report.",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 1,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Rex is now available to everyone",
@@ -3717,13 +3685,13 @@
    "image": "",
    "id": "82167a400b8f5083",
    "topic": "Coding & Dev",
-   "score": 4,
-   "summary": "[tags: release]",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Bangladesh Changed Rulers, But the System Remained the Same",
@@ -3733,14 +3701,14 @@
    "published": "2026-12-03T18:09:00+00:00",
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2025/08/thediplomat_2025-08-14-043139.jpg",
    "id": "0bdf3c36be9a3598",
-   "topic": "Geopolitics",
-   "score": 4,
-   "summary": "The July Uprising failed on its own terms: it changed who holds power but failed to deliver a stronger democracy.",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Revisiting AMD Ryzen AI Max+ Strix Halo For End Of 2026 With The HP ZBook Ultra G1a",
@@ -3752,12 +3720,12 @@
    "id": "0cabad5304ba15a1",
    "topic": "Linux",
    "score": 5,
-   "summary": "With over 22 years reviewing Linux hardware on Phoronix, very rarely is a product still very exciting 1+ years after launch given the constant pace of innovation in the industry. One of the exceptions",
-   "why": "",
+   "summary": "Phoronix revisits the Ryzen AI Max+ Strix Halo platform on the HP ZBook Ultra, noting its continued AI acceleration performance in 2026.",
+   "why": "Relevant hardware for AI projects on Linux",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Linux Fu: The Wayland Submission",
@@ -3768,13 +3736,13 @@
    "image": "https://hackaday.com/wp-content/uploads/2020/05/LinuxFu.jpg",
    "id": "a7e63eb7e671c6ca",
    "topic": "Linux",
-   "score": 6,
-   "summary": "[tags: Hackaday Columns, Linux Hacks, linux, Wayland, waypipe, x11] X11 was a brilliant design, though it certainly lacked in some areas that were less important when it was born. However, a funny thi",
-   "why": "",
+   "score": 7,
+   "summary": "OpenSUSE switched default to Wayland, breaking GUI login; the author argues Wayland replaces X11 even though X11 suits single‑user workstations.",
+   "why": "Impacts your Arch + Hyprland display setup.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 5,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "WebGPU - Futhark on your GPU in your browser",
@@ -3784,31 +3752,14 @@
    "published": "2026-12-03T17:57:20+00:00",
    "image": "",
    "id": "9e6dfbfb8495d001",
-   "topic": "Tech",
-   "score": 6,
-   "summary": "[tags: plt, wasm]",
-   "why": "",
+   "topic": "Coding & Dev",
+   "score": 5,
+   "summary": "Shows how to run Futhark (a functional GPU language) via WebGPU in browsers.",
+   "why": "Useful for experimental GPU coding",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
-   "title": "Sindarov Holds Quick Draw, Pressure Builds As Gukesh Trails",
-   "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-8",
-   "snippet": "Challenger GM Javokhir Sindarov continues to lead World Champion Gukesh Dommaraju by two points in the Salesforce FIDE World Championship 2026 after a draw in game eight on Thursday. The challenger equalized with Black against the English Opening ...",
-   "source": "Chess.com",
-   "published": "2026-12-03T17:00:00+00:00",
-   "image": "https://images.chesscomfiles.com/uploads/v1/news/2288153.48e5ae0c.5000x5000o.e34d1461be7d.png",
-   "id": "4fcdde98f159bdb7",
-   "topic": "Chess",
-   "score": 7,
-   "summary": "Challenger GM Javokhir Sindarov continues to lead World Champion Gukesh Dommaraju by two points in the Salesforce FIDE World Championship 2026 after a draw in game eight on Thursday. The challenger eq",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "How is AI changing entry-level cybersecurity jobs?",
@@ -3836,30 +3787,13 @@
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-04-010559.jpg",
    "id": "f3712b33bde68ffe",
    "topic": "Geopolitics",
-   "score": 5,
-   "summary": "Effective regulation of online harms requires targeted legal interventions and platform accountability, rather than automated content filters that prioritize regulatory compliance over freedom of expr",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
-   "title": "11-Year-Old Aarit Kapil Scores Final IM Norm, Misses GM Norm Record By Half A Point",
-   "link": "https://www.chess.com/news/view/aarit-kapil-final-im-norm-funchal-open-2026",
-   "snippet": "FM Aarit Kapil secured his third and final international master norm in Madeira, Portugal, scoring 5.5/9 with a stunning 2575 rating performance. The 11-year-old finished just half a point short of becoming the youngest player in history to score ...",
-   "source": "Chess.com",
-   "published": "2026-12-03T15:52:00+00:00",
-   "image": "https://images.chesscomfiles.com/uploads/v1/news/2286853.a76b3bcc.5000x5000o.30b1c3715671.jpg",
-   "id": "96cd4b12913b962e",
-   "topic": "Coding & Dev",
-   "score": 5,
-   "summary": "FM Aarit Kapil secured his third and final international master norm in Madeira, Portugal, scoring 5.5/9 with a stunning 2575 rating performance. The 11-year-old finished just half a point short of be",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Forbidden purse seine nets to be seized in Tirunelveli district as Court upholds ban",
@@ -3886,14 +3820,14 @@
    "published": "2026-12-03T15:35:25+00:00",
    "image": "",
    "id": "fa5bf0545cc28b8f",
-   "topic": "Geopolitics",
-   "score": 5,
-   "summary": "ChessBase India Shop",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Scuffle between private bus, minibus drivers at Tirunelveli Junction",
@@ -3920,14 +3854,14 @@
    "published": "2026-12-03T15:30:29+00:00",
    "image": "https://www.phoronix.net/image.php?id=2026&image=inkscape_15alpha_1",
    "id": "6eec7e085c18258e",
-   "topic": "World",
+   "topic": "Linux",
    "score": 5,
-   "summary": "The Inkscape vector graphics editor is preparing for a big leap forward with the upcoming Inkscape 1.5 release...",
-   "why": "",
+   "summary": "Inkscape 1.5 Alpha adds GTK4 UI, tabbed document support, and new vector editing features, targeting Linux users.",
+   "why": "Important UI upgrade for a Linux graphics tool you might use",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "FreeCAD 26.3 Open-Source 3D Parametric Modeler Released, Here’s What’s New",
@@ -3937,14 +3871,14 @@
    "published": "2026-12-03T15:26:43+00:00",
    "image": "https://9to5linux.com/wp-content/uploads/2026/12/fc263.webp",
    "id": "fa86f9a24b51aa3e",
-   "topic": "Cybersecurity",
+   "topic": "Linux",
    "score": 5,
-   "summary": "[tags: Apps, News, 3D parametric modeler, FreeCAD] FreeCAD 26.3 open-source 3D parametric modeler is now available for download with a new version scheme, new features, and numerous improvements. The ",
-   "why": "",
+   "summary": "FreeCAD 26.3 adds new version scheme, UI tweaks and performance improvements for 3D modelling.",
+   "why": "Useful if you need a free CAD tool on Arch Linux.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Trump’s AUKUS Pledge Is Unraveling",
@@ -3961,7 +3895,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Money, Machines, and Malice: The AI Race Against Ourselves",
@@ -3978,7 +3912,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Climate Change Is Redrawing the Pacific’s Fisheries Map",
@@ -3988,14 +3922,14 @@
    "published": "2026-12-03T15:11:00+00:00",
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-04-001750.jpg",
    "id": "21026edd5d4a343a",
-   "topic": "Stocks India",
-   "score": 5,
-   "summary": "As warming waters shift tuna stocks across the Pacific, island nations face growing threats to their economies, food security, and maritime sovereignty.",
+   "topic": "Geopolitics",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Beyond Pasni and Gwadar: Pakistan’s Eurasian Connectivity Ambitions",
@@ -4006,13 +3940,13 @@
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-04-000619.jpg",
    "id": "fa9ed2fbe852f8df",
    "topic": "Geopolitics",
-   "score": 5,
-   "summary": "Pakistan’s maritime ambitions increasingly depend on the reliability of its overland connections with Central Asia.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Gold deposit scam; one held in Tirunelveli district",
@@ -4040,13 +3974,13 @@
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-03-234522.jpg",
    "id": "a41e15e2c4533dd7",
    "topic": "Geopolitics",
-   "score": 6,
-   "summary": "Washington’s China Business Advisory is the right call; it should be expanded and institutionalized.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Pesticides From the EU Harming Workers in Asia",
@@ -4057,13 +3991,13 @@
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-03-232543.jpg",
    "id": "59a2002e4b2fe4ad",
    "topic": "Geopolitics",
-   "score": 5,
-   "summary": "Pakistan’s preferential access to the EU market is conditioned on compliance with core human rights and labor rights conventions. Protecting workers from health risks is part of those rights.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Mukti-M.S. Dadha Foundation celebrates World Disability Day",
@@ -4071,16 +4005,16 @@
    "snippet": "[tags: Chennai]",
    "source": "The Hindu Chennai",
    "published": "2026-12-03T14:20:32+00:00",
-   "image": "https://www.thehindu.com/theme/images/og-image.png",
+   "image": "",
    "id": "0617d6f52c4ebc3f",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai]",
+   "topic": "Chennai",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Three of family held for cheating 126 people of ₹2.31 crore through chit schemes",
@@ -4097,7 +4031,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Woman sentenced to three-year-imprisonment for fraudulently obtaining ownership of TNHB house",
@@ -4114,7 +4048,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "[$] Publii: a headless CMS for static web sites",
@@ -4124,14 +4058,14 @@
    "published": "2026-12-03T14:06:59+00:00",
    "image": "",
    "id": "aa00849f5398efec",
-   "topic": "AI / LLM",
-   "score": 5,
-   "summary": "Static-site generators have long been popular with some bloggers and web-site administrators—but some non-technical users have tended to prefer WordPress and other content-management systems that offe",
+   "topic": "Linux",
+   "score": 3,
+   "summary": "",
    "why": "",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 2,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Two Kerala youth arrested with 860 grams of ganja oil worth ₹4 lakh",
@@ -4139,16 +4073,16 @@
    "snippet": "[tags: Chennai]",
    "source": "The Hindu Chennai",
    "published": "2026-12-03T14:06:56+00:00",
-   "image": "https://www.thehindu.com/theme/images/og-image.png",
+   "image": "",
    "id": "278348cb59b4e487",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai]",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Intel Engineers Working On Creating New Intel-Display Kernel Module",
@@ -4160,12 +4094,12 @@
    "id": "c99d7691b5696287",
    "topic": "Linux",
    "score": 6,
-   "summary": "A new patch series sent out today would establish the new \"intel-display\" kernel module for Linux in cleaning up shared code between their legacy i915 driver and modern Xe kernel graphics drivers...",
-   "why": "",
+   "summary": "Patch series adds new \"intel-display\" kernel module, consolidating i915 and Xe driver code.",
+   "why": "Improves Intel GPU support on Arch/Linux",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 5,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Who Can Afford Dushanbe’s Real Estate?",
@@ -4176,13 +4110,13 @@
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-03-230800.jpg",
    "id": "d4c84b297d1a0faf",
    "topic": "Geopolitics",
-   "score": 4,
-   "summary": "Asking prices in Tajikistan’s capital keep rising despite oversupply and barely growing incomes.",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "SRM hospital marks International Day of Persons with Disabilities",
@@ -4192,14 +4126,14 @@
    "published": "2026-12-03T14:02:30+00:00",
    "image": "https://th-i.thgim.com/public/news/cities/chennai/roe8ww/article71773355.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-03%20at%205.10.38%20PM.jpeg",
    "id": "df7984c4f5d67fc1",
-   "topic": "CTF",
-   "score": 6,
-   "summary": "[tags: Chennai]",
+   "topic": "Other",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Madras Medical Mission Hospital and TANKER Foundation donate equipment for Palestine",
@@ -4209,14 +4143,14 @@
    "published": "2026-12-03T14:00:24+00:00",
    "image": "https://th-i.thgim.com/public/news/national/tamil-nadu/f56c2k/article71773378.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-02%20at%2019.25.07.jpeg",
    "id": "eacf25323b6df1f0",
-   "topic": "CTF",
-   "score": 6,
-   "summary": "[tags: Chennai]",
+   "topic": "Chennai",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Taiwan’s Local Elections and the Changing Balance of Power",
@@ -4226,14 +4160,14 @@
    "published": "2026-12-03T13:48:00+00:00",
    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-03-225313.jpg",
    "id": "ff113f4b36dd9ab0",
-   "topic": "Coding & Dev",
-   "score": 5,
-   "summary": "The DPP’s improved performance complicates Taiwan’s central-local political divide and Beijing’s established channels of influence ahead of the 2028 general elections.",
+   "topic": "Geopolitics",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Tamil Nadu CM Vijay to attend event in Norway to confer Nobel Peace Prize on South African jurist ‘Navi’ Pillay",
@@ -4243,14 +4177,14 @@
    "published": "2026-12-03T13:44:27+00:00",
    "image": "https://th-i.thgim.com/public/incoming/6mmd4k/article71770787.ece/alternates/LANDSCAPE_1200/Nobel_Peace_44744.jpg",
    "id": "72669f5327a475d2",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Tamil Nadu] The proposed visit will be Mr. Vijay’s second official visit to a foreign country since assuming office as Tamil Nadu Chief Minister.",
+   "topic": "Chennai",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Stock markets fall for 3rd day; Sensex declines 263 points",
@@ -4268,23 +4202,6 @@
    "wow": 1,
    "by": "ai",
    "fetched": "2026-12-04T14:02:07.685482+00:00"
-  },
-  {
-   "title": "What Did Kim Jong Un Win in Beijing?",
-   "link": "https://thediplomat.com/2026/12/what-did-kim-jong-un-win-in-beijing/",
-   "snippet": "State honors and pledges of economic cooperation emphasize Kim's ranges of choices and give Xi Jinping leverage over Washington.",
-   "source": "The Diplomat",
-   "published": "2026-12-03T13:20:00+00:00",
-   "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-03-222359.jpg",
-   "id": "3c00bb1e4016caf6",
-   "topic": "Geopolitics",
-   "score": 4,
-   "summary": "State honors and pledges of economic cooperation emphasize Kim's ranges of choices and give Xi Jinping leverage over Washington.",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
   },
   {
    "title": "Rupee falls 2 paise to close at 92.97 against U.S. dollar",
@@ -4309,16 +4226,16 @@
    "snippet": "The latest Qualcomm Snapdragon X2 series laptop seeing Device Tree patches for enabling Linux support is the HP OmniBook X Laptop 14-kr1xxx that makes use of an X2 Plus SoC...",
    "source": "Phoronix",
    "published": "2026-12-03T11:30:31+00:00",
-   "image": "",
+   "image": "https://www.phoronix.net/image.php?id=2026&image=hpx2plus",
    "id": "9eb21cacaeb544e6",
    "topic": "Linux",
    "score": 5,
-   "summary": "The latest Qualcomm Snapdragon X2 series laptop seeing Device Tree patches for enabling Linux support is the HP OmniBook X Laptop 14-kr1xxx that makes use of an X2 Plus SoC...",
-   "why": "",
+   "summary": "Device‑tree patches add Linux support for HP OmniBook X laptop using Snapdragon X2 Plus SoC.",
+   "why": "Enables Arch on new ARM laptop",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 4,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Google Engineers Exploring \"Extmem\" For Linux NUMA-Aware Boot Memory Carving",
@@ -4329,13 +4246,13 @@
    "image": "https://www.phoronix.net/image.php?id=amd-epyc-zen6-smt&image=amd_zen6_smt_3",
    "id": "b5f0b7dd97ce2cd5",
    "topic": "Linux",
-   "score": 6,
-   "summary": "Posted to the Linux kernel mailing list on Wednesday was a new patch series called \"Extmem\" as a new NUMA-aware boot memory carving solution...",
-   "why": "",
+   "score": 8,
+   "summary": "Google submitted an \"Extmem\" patch series adding NUMA‑aware boot memory carving to Linux, improving memory handling on multi‑node hardware.",
+   "why": "Helps optimize Arch Linux performance on modern CPUs.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Microsoft Now Using Mesa's ACO Compiler As Experimental Shader Compiler On Xbox",
@@ -4347,12 +4264,12 @@
    "id": "6160e56b4605f527",
    "topic": "Linux",
    "score": 6,
-   "summary": "As quite a surprising twist, Microsoft is now leveraging Mesa's ACO shader compiler as an experimental shader compiler on XBOX Series X|S. ACO is the compiler started by Valve engineers as part of imp",
-   "why": "",
+   "summary": "Microsoft adopts Mesa’s ACO shader compiler for Xbox, highlighting cross‑platform GPU driver work.",
+   "why": "Shows Mesa relevance to Linux graphics stack",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 5,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Rare sighting of saltwater crocodile off Marakkanam coast after decades",
@@ -4362,14 +4279,14 @@
    "published": "2026-12-03T10:29:27+00:00",
    "image": "https://th-i.thgim.com/public/news/national/tamil-nadu/g345lr/article71772403.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-03%20at%209.36.53%20AM1.jpeg",
    "id": "1c5158be7f0276c5",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Tamil Nadu] The crocodile was spotted by fishermen who had ventured out to sea; mistaking it for a freshwater species, they attempted to catch and rescue it, but the animal repeatedly dived int",
+   "topic": "Chennai",
+   "score": 2,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Actor Yogi Babu’s wife arrested in car accident death case, released on station bail",
@@ -4379,48 +4296,14 @@
    "published": "2026-12-03T10:10:41+00:00",
    "image": "https://th-i.thgim.com/public/incoming/581cem/article71772473.ece/alternates/LANDSCAPE_1200/iStock-157404566.jpg",
    "id": "5bba1b31e546c87c",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai] Probe revealed that Manju Bhargavi was driving the car that knocked down the woman, contrary to her initial claim that her driver was behind the wheel",
+   "topic": "Chennai",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
-   "title": "Jingle all the way: Follow the carol trail with these Christmas concerts in Chennai",
-   "link": "https://www.thehindu.com/news/cities/chennai/jingle-all-the-way-follow-the-carol-trail-with-these-christmas-concerts-in-chennai/article71772312.ece",
-   "snippet": "[tags: Chennai] Too many plans for Christmas? Fret not! Our guide to carol concerts around the city will help you find the perfect way to drop by and spread some Christmas cheer",
-   "source": "The Hindu Chennai",
-   "published": "2026-12-03T10:06:02+00:00",
-   "image": "https://th-i.thgim.com/public/food/u0m0nw/article71772547.ece/alternates/LANDSCAPE_1200/IMG-20261104-WA0034.jpg",
-   "id": "ad349432fb9737a0",
-   "topic": "CTF",
-   "score": 5,
-   "summary": "[tags: Chennai] Too many plans for Christmas? Fret not! Our guide to carol concerts around the city will help you find the perfect way to drop by and spread some Christmas cheer",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
-   "title": "AI Safety Can’t Wait for Washington and Beijing to Get Along",
-   "link": "https://foreignpolicy.com/2026/12/03/ai-safety-cooperation-china-us-labs/",
-   "snippet": "[tags: Argument, AI, Audio Embed, China, Editors' Picks, homepage_regional_china] Labs may find a path to cooperation that governments cannot.",
-   "source": "Foreign Policy",
-   "published": "2026-12-03T10:00:59+00:00",
-   "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/deepseek-ai-GettyImages-2195797164.jpg",
-   "id": "9f68c20e388e4927",
-   "topic": "Geopolitics",
-   "score": 5,
-   "summary": "[tags: Argument, AI, Audio Embed, China, Editors' Picks, homepage_regional_china] Labs may find a path to cooperation that governments cannot.",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Rupee falls 14 paise to 93.09 against U.S. dollar",
@@ -4465,13 +4348,13 @@
    "image": "https://en.chessbase.com/thumb/133570_l200",
    "id": "060c3bd521347b37",
    "topic": "Chess",
-   "score": 6,
-   "summary": "The seventh game of the World Championship match between defending champion Gukesh Dommaraju and challenger Javokhir Sindarov started off with a French. Daniel King shows the key moments of Game 7 in ",
-   "why": "",
+   "score": 8,
+   "summary": "Gukesh Dommaraju, the 17‑year‑old Indian prodigy, won a critical early advantage in Game 7 of the World Championship.",
+   "why": "Shows top‑level play of India’s rising star",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 7,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "WCC 2026 Round 7: Gukesh piles on the pressure, but Sindarov holds",
@@ -4488,7 +4371,7 @@
    "tags": [],
    "wow": 0,
    "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "World Championship Game 7: Gukesh regains his footing, Sindarov retains two-point lead",
@@ -4500,12 +4383,12 @@
    "id": "45cdffd403731f14",
    "topic": "Chess",
    "score": 7,
-   "summary": "Javokhir Sindarov retained his two-point lead at the World Chess Championship in Geneva after drawing game seven against Gukesh Dommaraju. The defending champion opted for the French Defence and manag",
-   "why": "",
+   "summary": "Sindarov drew a 48‑move game, keeping a two‑point lead at the halfway point of the 14‑game match; Gukesh will have white in four of the remaining games.",
+   "why": "Keeps you updated on the top Indian chess showdown.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "Salesforce FIDE World Championship Match 2026, Game 7: Gukesh recovers with a confident draw",
@@ -4517,29 +4400,12 @@
    "id": "e8bdec9a2a4ed496",
    "topic": "Chess",
    "score": 7,
-   "summary": "[tags: CHESS NEWS, FIDE World Championship Match] After two consecutive losses at the Salesforce FIDE World Championship Match 2026, Gukesh Dommaraju showed resilience, holding Javokhir Sindarov to a ",
-   "why": "",
+   "summary": "Gukesh drew again, maintaining his two‑point lead in the 2026 championship match.",
+   "why": "Continues Indian dominance in world chess scene.",
    "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
-  },
-  {
-   "title": "Welcome to the Endgame: Never Meet Your Heroes",
-   "link": "https://www.chess.com/news/view/chesscom-bots-december-2026-endgame-heroes",
-   "snippet": "Things are getting a little superpowered around here. This December, five Endgame Hero Bots are taking over the chessboard. Prove your chess skills against these formidable foes and collect exclusive flair as you defeat them. The fate of the board...",
-   "source": "Chess.com",
-   "published": "2026-12-02T16:00:00+00:00",
-   "image": "",
-   "id": "813a3cafd182372b",
-   "topic": "Chess",
-   "score": 5,
-   "summary": "Things are getting a little superpowered around here. This December, five Endgame Hero Bots are taking over the chessboard. Prove your chess skills against these formidable foes and collect exclusive ",
-   "why": "",
-   "tags": [],
-   "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "wow": 6,
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "No roads are safe in Tirunelveli and Palayamkottai",
@@ -4601,13 +4467,13 @@
    "image": "",
    "id": "7e0377c3a014cf73",
    "topic": "Chess",
-   "score": 5,
-   "summary": "[tags: Chess News, european chess union, featured] The European Chess Union is currently experiencing a significant political crisis. In November 2026, Malcolm Pein initiated efforts to convene an ext",
+   "score": 0,
+   "summary": "",
    "why": "",
    "tags": [],
    "wow": 0,
-   "by": "keywords",
-   "fetched": "2026-12-04T14:12:30.538989+00:00"
+   "by": "ai",
+   "fetched": "2026-12-04T14:18:24.024083+00:00"
   },
   {
    "title": "London Chess Classic: Aronian defeats Adams, becomes sole leader",
