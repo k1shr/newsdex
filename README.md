@@ -26,13 +26,6 @@ GitHub Actions (every 30 min, free)
 
 ---
 
-## Setup (~15 min)
-
-### 1. Repo
-Create a **public** repo (free Pages needs public), push this folder.
-
-### 2. Secrets
-Repo → *Settings → Secrets and variables → Actions → New repository secret*
 
 
 ### 5. Phone
