@@ -34,24 +34,6 @@ Create a **public** repo (free Pages needs public), push this folder.
 ### 2. Secrets
 Repo → *Settings → Secrets and variables → Actions → New repository secret*
 
-| Secret | Value | How to get it |
-|---|---|---|
-| `LLM_API_KEY` | `gsk_...` | https://console.groq.com → sign in with Google/GitHub → API Keys → Create |
-| `VAPID_PUBLIC_KEY` | long string | run `python fetcher/gen_vapid.py` on your laptop* |
-| `VAPID_PRIVATE_KEY` | short string | same command — **never commit this** |
-| `PUSH_SUBSCRIPTIONS` | `[{...}]` | from the app, step 5 |
-| `NTFY_TOPIC` *(optional)* | random name | backup channel via the ntfy app |
-
-\* needs `cryptography`: `sudo pacman -S python-cryptography` (Arch) or
-`pip install cryptography` in a venv.
-
-### 3. Turn on Pages + permissions
-- *Settings → Pages → Deploy from a branch → `main` / `/docs`*
-- *Settings → Actions → General → Workflow permissions → Read and write*
-
-### 4. First run
-*Actions → Fetch news → Run workflow.* After ~1 min the app is live at
-`https://<username>.github.io/<repo>/`
 
 ### 5. Phone
 1. Open the site in **Chrome (Android)** or **Safari (iPhone)**.
